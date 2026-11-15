@@ -1,5 +1,5 @@
 """partial_sq.csv and partial_table.tex (the appendix table): the Bayes-optimal ESS of a reliable description that informs only k of the d directions, with n
-demonstrations in hand; d = 16, a0 = 10 (sigma_y = 1).
+demonstrations in hand; d = 5, a0 = 10 (sigma_y = 1).
 
 Such a description leaves the fraction r of the prior variance in k directions and all of it in the other d - k, so
 its prior precision is Lambda = diag(c I_k, I_{d-k} / a0) with c = 1 / (r a0), and its error is E tr(Lambda + W_n)^{-1}.
@@ -15,10 +15,10 @@ import pathlib
 import numpy as np
 
 here = pathlib.Path(__file__).parent
-D, A0, K, S, B = 16, 10.0, 600, 2000, 8
-KS = (1, 4, 8, 12, 15, 16)
+D, A0, K, S, B = 5, 10.0, 600, 2000, 8
+KS = (1, 2, 3, 4, 5)
 RS = (0.1, 0.01, 0.001)
-NS = (0, 1, 2, 4, 8, 10, 12, 14, 16, 20, 30, 50, 100, 200, 400)
+NS = (0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 30, 50, 100, 200, 400)
 
 
 def errors(seed):
@@ -47,7 +47,7 @@ def ess(R_demo, target, n):
     return (0.0 if k == 0 else (k - 1) + (R_demo[k - 1] - target) / (R_demo[k - 1] - R_demo[k])) - n
 
 
-def table(rows, ks=(1, 4, 8, 12, 16), tab_ns=(0, 10, 100, 400)):
+def table(rows, ks=(1, 2, 3, 4, 5), tab_ns=(0, 10, 100, 400)):
     """partial_table.tex: the ESS at a few n for loose and specific descriptions of k directions, with the limits."""
     get = lambda k, r, n: next(x["ess"] for x in rows if x["k"] == k and x["r"] == r and x["n"] == n)
     fmt = lambda v: f"{v + 1e-9:.1f}" if v < 100 else f"{v:.0f}"  # round half up (49.95 -> 50.0)

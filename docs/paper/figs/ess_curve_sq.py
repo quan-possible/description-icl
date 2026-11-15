@@ -1,6 +1,6 @@
 """ess_curve_sq.csv, the data behind ess_sq.pdf (Figure 2) and quoted ESS values:
 the Bayes-optimal ESS of a description with n = 0, 1, 10, 100 demonstrations in hand, for
-p = 1, 0.99, 0.9 over a log-spaced grid of r; d = 16, a0 = 10 (sigma_y = 1).
+p = 1, 0.99, 0.9 over a log-spaced grid of r; d = 5, a0 = 10 (sigma_y = 1).
 
 The error is the squared distance of the prediction from the noiseless label, E[(yhat - w^T x)^2]. Averaged over
 the query x ~ N(0, I) it is exact given the prompt's demonstrations: the posterior variance
@@ -23,7 +23,7 @@ import pathlib
 import numpy as np
 
 here = pathlib.Path(__file__).parent
-D, A0, K, S, B = 16, 10.0, 260, 4000, 8
+D, A0, K, S, B = 5, 10.0, 260, 4000, 8
 RS = (0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001)
 PS = (1.0, 0.99, 0.9)
 NS = (0, 1, 10, 100)

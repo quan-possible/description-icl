@@ -1,6 +1,6 @@
 """ess_n_sq.csv, the data behind panel (b) of ess_sq.pdf (Figure 2): the Bayes-optimal ESS against the number of
-demonstrations n, for three c = 100 descriptions at d = 16, a0 = 10: reliable (p = 1), unreliable (p = 0.9), and a
-reliable description of k = 8 of the 16 directions.
+demonstrations n, for three c = 100 descriptions at d = 5, a0 = 10: reliable (p = 1), unreliable (p = 0.9), and a
+reliable description of k = 3 of the 5 directions.
 
 The first two reuse ess_curve_sq.regrets on the same seeds, so their n = 0, 1, 10, 100 values equal the rows of
 ess_curve_sq.csv (checked below). The partial description's rows are read from partial_sq.csv.
@@ -16,8 +16,8 @@ import numpy as np
 import ess_curve_sq as E
 
 here = pathlib.Path(__file__).parent
-R, K_PARTIAL = 0.001, 8  # c = 1 / (R a0) = 100
-NS = (0, 1, 2, 4, 8, 10, 12, 14, 16, 20, 30, 50, 100)
+R, K_PARTIAL = 0.001, 3  # c = 1 / (R a0) = 100
+NS = (0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 30, 50, 100)
 
 if __name__ == "__main__":
     runs = [E.regrets(R, seed) for seed in range(E.B)]

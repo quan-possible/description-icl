@@ -1,6 +1,6 @@
 % Figure 1: how the paper reads a prompt, and what sets a description's ESS.
 % Compile: latexmk -cd -pdf -interaction=nonstopmode -halt-on-error docs/paper/figs/overview.tex
-% ESS values in (b) are copied from ess_curve_sq.csv (d = 16, a0 = 10, n = 0): 15.6, 117, 13.5. Prior shapes are sketches.
+% ESS values in (b) are copied from ess_curve_sq.csv (d = 5, a0 = 10, n = 0): 5.9, 106, 4.7. Prior shapes are sketches.
 %
 % Style: the Editorial Neutral system ($visualization-design DESIGN.md), its SVG
 % binding translated to TikZ at 0.5 pt per px (16 px node text = 8 pt).
@@ -151,12 +151,12 @@
   \coordinate (b1) at ($(r1)+(62mm,3mm)$);
   \coordinate (b2) at ($(r2)+(62mm,3mm)$);
   \coordinate (b3) at ($(r3)+(62mm,3mm)$);
-  \exbar{b1}{15}{0.6}
-  \exbar{b2}{117}{0}
-  \exbar{b3}{13}{0.5}
-  \node[note] at ($(b1)+(15.6*\pitch+1*\gap+1mm,0)$) {15.6};
-  \node[note] at ($(b2)+(117*\pitch+11*\gap+1mm,0)$) {117};
-  \node[note] at ($(b3)+(13.5*\pitch+1*\gap+1mm,0)$) {13.5};
+  \exbar{b1}{5}{0.9}
+  \exbar{b2}{105}{0.9}
+  \exbar{b3}{4}{0.7}
+  \node[note] at ($(b1)+(5.9*\pitch+0*\gap+1mm,0)$) {5.9};
+  \node[note] at ($(b2)+(106*\pitch+10*\gap+1mm,0)$) {106};
+  \node[note] at ($(b3)+(4.7*\pitch+0*\gap+1mm,0)$) {4.7};
 
 
 \end{tikzpicture}
