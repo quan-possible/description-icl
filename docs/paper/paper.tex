@@ -34,7 +34,7 @@
 \icmlauthor{Linglong Kong}{ua}
 \end{icmlauthorlist}
 \icmlaffiliation{dec}{Decaude}
-\icmlaffiliation{ua}{University of Alberta, Edmonton, Canada}
+\icmlaffiliation{ua}{Department of Mathematical and Statistical Sciences, University of Alberta, Edmonton, Canada}
 \icmlcorrespondingauthor{Bruce Nguyen}{bruce.nguyen@decaude.com, trungqua@ualberta.ca}
 \icmlkeywords{in-context learning, task descriptions, effective sample size, Bayesian inference}
 \vskip 0.3in
@@ -42,7 +42,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Prompts for in-context learning (ICL) can describe a task in addition to, or instead of, demonstrating it through examples. Yet how descriptions work remains largely underexplored. Through the Bayesian view of ICL, we model descriptions as informative priors, characterized by their \emph{specificity} and \emph{reliability}. We adapt the effective sample size (ESS) from Bayesian statistics to quantify a description's predictive value as an equivalent number of demonstrations. For in-context linear regression, we show that a reliable description's ESS grows with its specificity and with the task's dimension. If the description may be wrong, however, its ESS without demonstrations has a finite ceiling, however specific it is, and demonstrations can raise it by providing evidence of whether the description is relevant. We then test whether Transformer networks and pretrained language models behave like Bayesian predictors in these settings. Meta-trained Transformers come close to the Bayes-optimal ESS when tested on their training distribution. Pretrained language models, however, make too little use of highly specific descriptions when answering without reasoning, and most of them closely match a Bayesian reference only when reasoning is enabled. When some descriptions are in fact wrong, the models tested with reasoning also use the demonstrations to judge whether a description is relevant. These results extend the Bayesian analysis of ICL from demonstrations to descriptions.
+Prompts for in-context learning (ICL) can describe a task in addition to, or instead of, demonstrating it through examples. Yet how descriptions work remains largely underexplored. Through the Bayesian view of ICL, we model descriptions as informative priors, characterized by their \emph{specificity} and \emph{reliability}. We adapt the effective sample size (ESS) from Bayesian statistics to quantify a description's predictive value as an equivalent number of demonstrations. For in-context linear regression, we show that a reliable description's ESS grows with its specificity and with the task's dimension. If the description may be wrong, however, its ESS without demonstrations is capped no matter how specific it is, and demonstrations can raise it by revealing whether the description is relevant. We then test whether Transformer networks and pretrained language models behave like Bayesian predictors in these settings. Meta-trained Transformers come close to the Bayes-optimal ESS when tested on their training distribution. Pretrained language models, however, make too little use of highly specific descriptions when answering without reasoning, and most of them closely match a Bayesian reference only when reasoning is enabled. When descriptions may be wrong, the models tested with reasoning also use the demonstrations to judge whether a description is relevant. These results extend the Bayesian analysis of ICL from demonstrations to descriptions.
 \end{abstract}
 
 \section{Introduction}
