@@ -176,9 +176,9 @@ def fmt_worth(v, censored=False, n=None, top=64):
 
 
 def label(cond):
-    """A condition as the paper names it: noise, the description's Bayes-optimal ESS c, relevance, stated chance of being wrong."""
+    """A condition as the paper names it: noise, the description's Bayes-optimal ESS c, relevance, stated reliability."""
     noise, sd, valid, p = cond
-    return f"$\\sigma = {noise}$, $c = {round((noise / sd) ** 2)}$, {'relevant' if valid else 'irrelevant'}" + (f", {round(100 * (1 - p))}\\% wrong" if p else "")
+    return f"$\\sigma = {noise}$, $c = {round((noise / sd) ** 2)}$, {'relevant' if valid else 'irrelevant'}" + (f", stated $p = {p}$" if p else "")
 
 
 def tables(rows, medians):

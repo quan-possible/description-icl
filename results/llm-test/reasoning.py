@@ -155,7 +155,7 @@ def table(rows):
     runs = [r for r in order if r in have]
     conds = ["relevant sd 60", "relevant sd 30", "relevant sd 10", "irrelevant sd 10", "relevant sd 10, 10% may be wrong",
              "relevant sd 10, 50% may be wrong", "relevant sd 30, value of sd 10"]
-    names = ["$c = 1$", "$c = 4$", "$c = 36$", "irrelevant", "10\\% wrong", "50\\% wrong", "$c = 4$, drawn $36$"]
+    names = ["$c = 1$", "$c = 4$", "$c = 36$", "irrelevant", "stated $p = 0.9$", "stated $p = 0.5$", "$c = 4$, drawn $36$"]
     shown = {"GPT-6 Sol, none": "GPT-6 Sol, without reasoning", "GPT-6 Sol, low": "GPT-6 Sol, with reasoning (low)",
              "Opus 4.6, no thinking": "Opus 4.6, without reasoning", "Opus 4.6, high": "Opus 4.6, with reasoning (high)",
              "Gemma 4 31B, reasoning": "Gemma 4 31B, with reasoning", "Qwen3.5 9B, reasoning": "Qwen3.5 9B, with reasoning",
