@@ -3,7 +3,7 @@ mean was instead drawn uniformly at random from the whole numbers 100 to 999"), 
 summary ESS on the model's own baseline curve (median over n = 1, 2, 4, bootstrap over tasks), per-n ESS, and how
 closely each reply follows the reference, which the prompt now fully determines, and fixed-weight averaging.
 Haiku 5.5 low and Opus 4.6 without reasoning were stopped on 4 November after their 1,200 replies were in; Opus 4.6
-high has 232 replies (stated 10% only) in replies-opus46-high and is not scored.
+high was completed on 9-10 November.
 
     cd results/llm-test/stated-fallback && python3 stated_all.py
 """
@@ -16,6 +16,7 @@ H = pathlib.Path(R.__file__).parent
 RUNS = [("GPT-6 Sol, low", "codex", H / "sol-check/replies-gpt-6-sol-low-bare", H / "stated-fallback/replies-sol-low-bare"),
         ("Haiku 5.5, medium", "dir", H / "haiku/replies-medium", H / "stated-fallback/replies-haiku-medium"),
         ("Haiku 5.5, low", "dir", H / "haiku/replies-low", H / "stated-fallback/replies-haiku-low"),
+        ("Opus 4.6, high", "dir", H / "haiku/replies-opus46-high", H / "stated-fallback/replies-opus46-high"),
         ("Opus 4.6, no thinking", "dir", H / "haiku/replies-opus46-none", H / "stated-fallback/replies-opus46-none")]
 
 T.S = 2000

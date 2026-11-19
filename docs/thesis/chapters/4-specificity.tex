@@ -1,10 +1,10 @@
 \chapter{The Value of a Reliable Description}\label{ch:specificity}
 
-We first take a reliable description, $p=1$. Its value without demonstrations depends on its specificity and also on the task's dimension. In this chapter and the next, error and ESS are those of the Bayes-optimal predictor. Section~\ref{app:specificity} treats a description that constrains every direction of the task, and Section~\ref{app:partial} a partial description, which constrains only some directions and can gain value as demonstrations accumulate.
+We first take a reliable description, $p=1$. Its value without demonstrations depends on its specificity and also on the task's dimension. In this chapter and the next, error and ESS are those of the Bayes-optimal predictor. Section~\ref{app:specificity} treats a description that constrains every coordinate of the task, and Section~\ref{app:partial} a partial description, which constrains only some coordinates and can gain value as demonstrations accumulate.
 
 \section{Complete Descriptions}\label{app:specificity}
 
-We state the result for a diffuse baseline prior, the limit $\tau_0\to\infty$, in which a learner knows little about the task without the description. The limit can be taken in two ways: a description may remove a fixed share of the baseline uncertainty, or its own variance $\tau^2$ may stay fixed. For the first, let $s=1-\tau^2/\tau_0^2\in[0,1)$ be the share of the baseline variance that the description removes.
+We state the result for a vague baseline prior, the limit $\tau_0\to\infty$, in which little is known about the task without the description. The limit can be taken in two ways: a description may remove a fixed share of the baseline uncertainty, or its own variance $\tau^2$ may stay fixed. For the first, let $s=1-\tau^2/\tau_0^2\in[0,1)$ be the share of the baseline variance that the description removes.
 
 \begin{proposition}[Reliable descriptions]\label{prop:reliable}
 Let $p=1$.
@@ -15,24 +15,24 @@ Let $p=1$.
 \end{enumerate}
 \end{proposition}
 
-Part (i) fixes the share $s$ of the baseline variance that the description removes, so $\tau$ grows in proportion to $\tau_0$. A learner with $t<d$ demonstrations and no description knows nothing about $d-t$ directions of $w$, and as $\tau_0\to\infty$ its error is dominated by what those directions contribute, $(d-t)\tau_0^2$. The description alone leaves an error of $d\tau^2=(1-s)d\tau_0^2$, the variance of its prior summed over the $d$ directions, which this learner matches at $t=sd$: a description that removes a share of the uncertainty is worth that share of $d$ demonstrations.
+Part (i) fixes the share $s$ of the baseline variance that the description removes, so $\tau$ grows in proportion to $\tau_0$. A predictor with $t<d$ demonstrations and no description knows nothing about $d-t$ directions of $w$, and as $\tau_0\to\infty$ its error is dominated by what those directions contribute, $(d-t)\tau_0^2$. The description alone leaves an error of $d\tau^2=(1-s)d\tau_0^2$, the variance of its prior summed over the $d$ directions, which this predictor matches at $t=sd$: a description that removes a share of the uncertainty is worth that share of $d$ demonstrations.
 
 Part (ii) fixes the description's variance instead. The result follows by comparing the description's error, $d\tau^2=d/c$, with the limiting baseline error after $t$ demonstrations, which is $d/(t-d-1)$ for integer $t>d+1$ (Section~\ref{sec:bg-regret}; \citealp{muirhead1982}): the two match at $t=c+d+1$. If the demonstration inputs gave every direction of the task the same information, the baseline error would be $d/t$ and the description would be worth $c$ demonstrations, the count that an information-matching ESS such as that of \citet{morita2008} assigns to it (Section~\ref{sec:bg-ess}). Random inputs constrain some directions less than that, so the error is $d/(t-d-1)$, and matching the description takes $d+1$ more demonstrations. The baseline curve is interpolated linearly between integer counts, so the limit is exactly $c+d+1$ only for integer $c$, and we state the result for that case.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.75\textwidth]{ess_sq.pdf}
-\caption[Without demonstrations, reliability limits the benefit of specificity; demonstrations recover much of it]{\textbf{Without demonstrations, reliability limits the benefit of specificity; demonstrations recover much of it.} Bayes-optimal ESS with $d=16$ and $\tau_0^2=10$. (a) $\ess_0$ versus the description's standard deviation $\tau$, for $p=1$ and $p=0.9$; a smaller $\tau$ means a more specific description. The dotted line is the finite ceiling as $\tau\to0$ at $p=0.9$, about $13.5$ here; it tends to $p^2d=12.96$ as $\tau_0\to\infty$. At $\tau=0.1$, that is, $c=100$, ESS is $117$ for $p=1$ and $13.5$ for $p=0.9$. (b) $\ess_n$ versus the number of demonstrations $n$ for three descriptions with $\tau=0.1$: reliable, unreliable ($p=0.9$), and a reliable partial description, which constrains $k=8$ of the $16$ directions. Estimates use eight batches of $4{,}000$ prompts ($2{,}000$ for the partial description); standard errors are below $0.05$ demonstrations.}
+\caption[Without demonstrations, reliability limits the benefit of specificity; demonstrations recover much of it]{\textbf{Without demonstrations, reliability limits the benefit of specificity; demonstrations recover much of it.} Bayes-optimal ESS with $d=5$ and $\tau_0^2=10$. (a) $\ess_0$ versus the description's standard deviation $\tau$, for $p=1$ and $p=0.9$; a smaller $\tau$ means a more specific description. The dotted line is the finite ceiling as $\tau\to0$ at $p=0.9$, about $4.7$ here; it tends to $p^2d=4.05$ as $\tau_0\to\infty$. At $\tau=0.1$, that is, $c=100$, ESS is $106$ for $p=1$ and $4.7$ for $p=0.9$. (b) $\ess_n$ versus the number of demonstrations $n$ for three descriptions with $\tau=0.1$: reliable, unreliable ($p=0.9$), and a reliable partial description, which constrains $k=3$ of the $5$ coordinates of the task. Values are Monte Carlo estimates (Section~\ref{app:reliability}).}
 \label{fig:ess}
 \end{figure}
 
-At $d=16$ and $\tau_0^2=10$ (Figure~\ref{fig:ess}a), a reliable description with $\tau=0.1$, so that $c=100$, is worth about $117$ demonstrations before any are seen, the value $c+d+1$ that Proposition~\ref{prop:reliable}(ii) gives for a diffuse baseline prior. A description with $\tau=1$, so that $c=1$, is worth $15.6$, against the lower bound $sd=14.4$ of part (i).
+At $d=5$ and $\tau_0^2=10$ (Figure~\ref{fig:ess}a), a reliable description with $\tau=0.1$, so that $c=100$, is worth about $106$ demonstrations before any are seen, the value $c+d+1$ that Proposition~\ref{prop:reliable}(ii) gives for a vague baseline prior. A description with $\tau=1$, so that $c=1$, is worth $5.9$, against the lower bound $sd=4.5$ of part (i). The value $c+d+1$ is a limit, not an exact value at a finite $\tau_0$: it is a good guide when the description is much more precise than the baseline prior, $c\gg c_0$, as at $c=100$ ($105.9$ against $106$), and a looser one at $c=1$ ($5.9$ against $7$).
 
 \paragraph{Demonstrations lower the value of a complete description.}
-The descriptions modeled so far are \emph{complete}: they constrain every direction of $w$. By part (iii), which is the case $k=d$ of Proposition~\ref{prop:partial} in Section~\ref{app:partial}, after many demonstrations the dimension no longer adds to such a description's value, which tends to $c-c_0$. This limit is the precision that the description adds to the baseline prior, its conventional prior ESS \citep{morita2008} measured relative to that prior. A complete description therefore loses value as demonstrations accumulate: a $c=100$ description is worth $117$ demonstrations before any are seen and $109$ after $100$ (Figure~\ref{fig:ess}b), and a $c=1$ description falls from $15.6$ to $1.1$, close to its added precision of $0.9$ (Table~\ref{tab:partial}).
+The descriptions modeled so far are \emph{complete}: they constrain every coordinate of $w$. By part (iii), which is the case $k=d$ of Proposition~\ref{prop:partial} in Section~\ref{app:partial}, after many demonstrations the dimension no longer adds to such a description's value, which tends to $c-c_0$. With unit noise and isotropic inputs, each demonstration adds expected precision $1$ in every direction, since $\E W_n=nI_d$. The limit $c-c_0$ is therefore the precision that the description adds to the baseline prior, counted in demonstrations: its conventional prior ESS \citep{morita2008} relative to that prior. Since $c-c_0$ is less than $c+d+1$, a complete description loses value as demonstrations accumulate: a $c=100$ description is worth $106$ demonstrations before any are seen and $103$ after $100$ (Figure~\ref{fig:ess}b), and a $c=1$ description falls from $5.9$ to $1.0$, close to its added precision of $0.9$ (Table~\ref{tab:partial}).
 
 \paragraph{Demonstrations can raise the value of a partial description.}
-Descriptions often specify only part of a task. A \emph{partial} description constrains only $k<d$ of the $d$ directions (Section~\ref{app:partial}). Without demonstrations, its error comes almost entirely from the $d-k$ directions it leaves open, and a learner without the description reaches that error after about $k$ demonstrations. After many demonstrations, the description is worth the precision it adds, averaged over all $d$ directions: about $k(c-c_0)/d$ demonstrations, which exceeds $k$ when $c-c_0>d$. At $d=16$ and $\tau_0^2=10$, a $c=100$ partial description with $k=8$ is worth $8.1$ demonstrations before any are seen and $36.2$ after $100$ (Figure~\ref{fig:ess}b). Over the same range, the complete description's ESS falls from $117$ to $109$, so demonstrations substitute for a complete description and complement a partial one.
+Descriptions often specify only part of a task. A \emph{partial} description constrains only $k<d$ of the $d$ coordinates of $w$: it has precision $c$ in those and leaves the others at the baseline prior (Section~\ref{app:partial}). Without demonstrations, its error comes almost entirely from the $d-k$ coordinates it leaves open. Each demonstration is informative about one direction of the task, so $k$ demonstrations without the description also leave $d-k$ directions at the baseline prior: the description is worth about $k$ demonstrations. After many demonstrations, it is worth the precision it adds, averaged over all $d$ coordinates: about $k(c-c_0)/d$ demonstrations, which exceeds $k$ when $c-c_0>d$. At $d=5$ and $\tau_0^2=10$, a $c=100$ partial description with $k=3$ is worth $3.2$ demonstrations before any are seen and $44.0$ after $100$ (Figure~\ref{fig:ess}b). Over the same range, the complete description's ESS falls from $106$ to $103$, so demonstrations substitute for a complete description and complement a partial one.
 
 The rest of this section proves Proposition~\ref{prop:reliable}, starting from the properties of $W_n$ that the proof needs.
 
@@ -46,7 +46,7 @@ Thus $R^{\mathrm{base}}=R^{c_0}$ and, for a reliable description, $R^{\mathrm{de
 Throughout the proofs, $d$ is a positive integer, $0<\tau\le\tau_0$, so that $c\ge c_0$, $s=1-\tau^2/\tau_0^2\in[0,1)$, and $p\in[0,1]$. Noninteger demonstration counts refer to linear interpolation between the errors at adjacent integers.
 
 \paragraph{Wishart identities.}
-We use three standard properties of $W_n$. The first two give the facts of Section~\ref{sec:bg-regret}.
+We use four standard properties of $W_n$. The first two give the facts of Section~\ref{sec:bg-regret}.
 \begin{enumerate}[label=(W\arabic*),leftmargin=*]
     \item If $n<d$, then $W_n$ has rank $n$ almost surely. Consequently, $(\kappa I_d+W_n)^{-1}$ has $d-n$ eigenvalues equal to $1/\kappa$.
     \item If $n\ge d$ and $e$ is a fixed unit vector, then $(e^\top W_n^{-1}e)^{-1}\sim\chi^2_{n-d+1}$ \citep[Theorem~3.2.12]{muirhead1982}. Hence
@@ -61,10 +61,11 @@ We use three standard properties of $W_n$. The first two give the facts of Secti
     \E\operatorname{tr}W_n^{-3}=O(n^{-3})
     \]
     \citep{vonrosen1988}.
+    \item For fixed $d$ and every fixed integer $k\ge1$, $\E(\operatorname{tr}W_n^{-1})^k=O(n^{-k})$ as $n\to\infty$. Indeed, by (W2), $\operatorname{tr}W_n^{-1}$ is a sum of $d$ reciprocals of $\chi^2_{n-d+1}$ variables, and $\E(\chi^2_\nu)^{-k}=[(\nu-2)(\nu-4)\cdots(\nu-2k)]^{-1}$ for $\nu>2k$; Minkowski's inequality bounds the $k$th moment of the sum.
 \end{enumerate}
 The Sherman--Morrison identity implies that an additional demonstration strictly decreases the expected trace of the posterior covariance. Thus $R^\kappa(n)$ is strictly decreasing, and (W2) implies that it tends to zero. Its linear interpolation is therefore continuous and strictly decreasing. In the correctly specified joint model, conditioning on the description cannot increase expected posterior variance, so $R^{\mathrm{desc}}(n)\le R^{\mathrm{base}}(n)$ and the Bayes-optimal ESS is nonnegative.
 
-\paragraph{Diffuse baseline prior.}
+\paragraph{Vague baseline prior.}
 Several results use the baseline error measured in units of the baseline variance $\tau_0^2$. For every integer $n$,
 \[
 \frac{R^{c_0}(n)}{\tau_0^2}
@@ -72,7 +73,7 @@ Several results use the baseline error measured in units of the baseline varianc
 \longrightarrow(d-n)^+
 \qquad\text{as }\tau_0\to\infty.
 \]
-Indeed, an eigenvalue $1/(1+\tau_0^2\lambda)$ is bounded by one and converges to the indicator of $\lambda=0$, so dominated convergence and the almost-sure rank of $W_n$ apply. The same limit holds at every real $t\ge0$ by interpolation. Each finite-$\tau_0$ curve is strictly decreasing, and monotone functions that converge pointwise to a continuous limit converge locally uniformly. Hence, if an error level $\ell(\tau_0)$ satisfies $\ell(\tau_0)/\tau_0^2\to\lambda$ with $0<\lambda<d$, the count at which the baseline error equals $\ell(\tau_0)$ converges to $d-\lambda$, the only point where $(d-t)^+=\lambda$.
+Indeed, an eigenvalue $1/(1+\tau_0^2\omega)$, where $\omega\ge0$ is an eigenvalue of $W_n$, is bounded by one and converges to the indicator of $\omega=0$, so dominated convergence and the almost-sure rank of $W_n$ apply. The same limit holds at every real $t\ge0$ by interpolation. Each finite-$\tau_0$ curve is strictly decreasing, and monotone functions that converge pointwise to a continuous limit converge locally uniformly. Hence, if an error level $\ell(\tau_0)$ satisfies $\ell(\tau_0)/\tau_0^2\to\lambda$ with $0<\lambda<d$, the count at which the baseline error equals $\ell(\tau_0)$ converges to $d-\lambda$, the only point where $(d-t)^+=\lambda$.
 
 \begin{proof}[Proof of Proposition~\ref{prop:reliable}]
 A reliable description without demonstrations has error $R^{\mathrm{desc}}(0)=d\tau^2=(1-s)d\tau_0^2$, the trace of its prior covariance.
@@ -82,10 +83,10 @@ By (W1), $R^{c_0}(n)\ge(d-n)\tau_0^2$ for $n<d$; the inequality also holds trivi
 \[
 R^{\mathrm{base}}(t)\ge(d-t)\tau_0^2\qquad(t\ge0).
 \]
-For $t<sd$, the right-hand side exceeds $(1-s)d\tau_0^2$. The crossing $n^*$ of Definition~\ref{def:ess} therefore satisfies $n^*\ge sd$, so $\ess_0\ge sd$. In units of $\tau_0^2$, the description error is $(1-s)d$. For $s\in(0,1)$, this level lies strictly between $0$ and $d$, so by the diffuse-baseline limit the crossing converges to $d-(1-s)d=sd$. For $s=0$, the description is uninformative and $\ess_0=0$ for every $\tau_0$.
+For $t<sd$, the right-hand side exceeds $(1-s)d\tau_0^2$. The crossing $n^*$ of Definition~\ref{def:ess} therefore satisfies $n^*\ge sd$, so $\ess_0\ge sd$. In units of $\tau_0^2$, the error with the description is $(1-s)d$. For $s\in(0,1)$, this level lies strictly between $0$ and $d$, so by the vague-baseline limit the crossing converges to $d-(1-s)d=sd$. For $s=0$, the description is uninformative and $\ess_0=0$ for every $\tau_0$.
 
 \emph{(ii) Fixed specificity.}
-For fixed $\tau$, the description error $d\tau^2=d/c$ does not depend on $\tau_0$. As $\tau_0\to\infty$, monotone convergence, (W1), and (W2) give
+For fixed $\tau$, the error with the description, $d\tau^2=d/c$, does not depend on $\tau_0$. As $\tau_0\to\infty$, monotone convergence, (W1), and (W2) give
 \[
 R^{c_0}(n)\longrightarrow
 \begin{cases}
@@ -94,15 +95,18 @@ R^{c_0}(n)\longrightarrow
 \end{cases}
 \]
 The finite part of this limiting curve equals $d/c$ at the integer $n=c+d+1$. For every $t<c+d+1$ the limiting error exceeds $d/c$, and for every $t>c+d+1$ it is smaller, so the crossing of the interpolated finite-$\tau_0$ error converges to $c+d+1$.
+
+\emph{(iii) Many demonstrations.}
+This is the case $k=d$ of Proposition~\ref{prop:partial}(ii), proved in Section~\ref{app:partial}.
 \end{proof}
 
 \section{Partial Descriptions}\label{app:partial}
 
-Descriptions often specify only part of a task. In our model, a reliable description may then constrain only $k$ of the $d$ directions of $w$; Proposition~\ref{prop:partial} gives its ESS, and the case $k=d$ is the complete description of Section~\ref{app:specificity}. Formally, in the $k$ constrained coordinates, $m_i\sim\mathcal N(0,\tau_0^2-\tau^2)$ and $w_i\mid m\sim\mathcal N(m_i,\tau^2)$, as in Chapter~\ref{ch:setup}; in the remaining $d-k$ coordinates, $m_i=0$ and $w_i\sim\mathcal N(0,\tau_0^2)$. The prior precision given the description is $c=1/\tau^2$ in the constrained directions and $c_0=1/\tau_0^2$ elsewhere. Write
+Descriptions often specify only part of a task. In our model, a reliable description may then constrain only $k$ of the $d$ coordinates of $w$; Proposition~\ref{prop:partial} gives its ESS, and the case $k=d$ is the complete description of Section~\ref{app:specificity}. Formally, in the $k$ constrained coordinates, $m_i\sim\mathcal N(0,\tau_0^2-\tau^2)$ and $w_i\mid m\sim\mathcal N(m_i,\tau^2)$, as in Chapter~\ref{ch:setup}; in the remaining $d-k$ coordinates, $m_i=0$ and $w_i\sim\mathcal N(0,\tau_0^2)$. The prior precision given the description is $c=1/\tau^2$ in the constrained coordinates and $c_0=1/\tau_0^2$ elsewhere. Write
 \[
 \Lambda=\operatorname{diag}(cI_k,c_0I_{d-k}).
 \]
-The prediction error is $\E\operatorname{tr}(\Lambda+W_n)^{-1}$. Rotational invariance of $W_n$ means that the result depends on the number of constrained directions, not on their orientation.
+The prediction error is $\E\operatorname{tr}(\Lambda+W_n)^{-1}$. Rotational invariance of $W_n$ means that the result is the same when the description constrains any $k$ orthogonal directions in place of $k$ coordinates.
 
 \begin{proposition}[ESS of a partial description]\label{prop:partial}
 Let $p=1$ and let $0\le k\le d$ be an integer.
@@ -117,12 +121,12 @@ Let $p=1$ and let $0\le k\le d$ be an integer.
 \end{enumerate}
 \end{proposition}
 
-As the baseline prior becomes diffuse with $\tau$ fixed, the unconstrained directions dominate the zero-shot error, and ESS approaches the number of constrained directions, $k$. With even one unconstrained direction, the error with the description stays of order $\tau_0^2$, which a learner without the description matches after about $k$ demonstrations; only a complete description brings the error down to order $\tau^2$, which takes $c+d+1$ demonstrations to match. After many demonstrations, ESS instead approaches the added precision averaged across all $d$ directions. When $c-c_0>d$, this large-sample ESS, $k(c-c_0)/d$, exceeds the diffuse-prior zero-shot ESS $k$, so for a diffuse enough baseline prior the description is worth more after many demonstrations than before any. Table~\ref{tab:partial} illustrates this: at $c=100$, a description of half of the $d=16$ directions has ESS $8.1$ without demonstrations and $36.2$ with $100$ demonstrations. At $c=1$, ESS falls as demonstrations accumulate, whether the description is partial or complete.
+As the baseline prior becomes vague with $\tau$ fixed, the unconstrained coordinates dominate the zero-shot error, and ESS approaches the number of constrained coordinates, $k$. With even one unconstrained coordinate, the error with the description stays of order $\tau_0^2$, which a predictor without the description matches after about $k$ demonstrations; only a complete description brings the error down to order $\tau^2$, which takes $c+d+1$ demonstrations to match. After many demonstrations, ESS instead approaches the added precision averaged across all $d$ coordinates. When $c-c_0>d$, this large-sample ESS, $k(c-c_0)/d$, exceeds the vague-prior zero-shot ESS $k$, so for a vague enough baseline prior the description is worth more after many demonstrations than before any. Table~\ref{tab:partial} illustrates this: at $c=100$, a description of $3$ of the $d=5$ coordinates has ESS $3.2$ without demonstrations and $44.0$ with $100$ demonstrations. At $c=1$, ESS falls as demonstrations accumulate, whether the description is partial or complete.
 
 \begin{table}[t]
 \centering\small
 \setlength{\tabcolsep}{3pt}
-\caption[Demonstrations can increase the value of a specific partial description]{\textbf{Demonstrations can increase the value of a specific partial description.} Bayes-optimal ESS for a reliable description of $k$ of $d=16$ directions, with $\tau_0^2=10$ and precision $c=\tau^{-2}$. The case $k=16$ is a complete description. Each block reports ESS after $n$ demonstrations and its large-sample limit $(c-c_0)k/d$. Estimates use eight batches of $2{,}000$ prompts; standard errors are at most $0.05$.}
+\caption[Demonstrations can increase the value of a specific partial description]{\textbf{Demonstrations can increase the value of a specific partial description.} Bayes-optimal ESS for a reliable description of $k$ of $d=5$ coordinates, with $\tau_0^2=10$ and precision $c=\tau^{-2}$. The case $k=5$ is a complete description. Each block reports ESS after $n$ demonstrations and its large-sample limit $(c-c_0)k/d$. Estimates use eight batches of $2{,}000$ prompts; standard errors are at most $0.14$.}
 \label{tab:partial}
 \vspace{3pt}
 \fittable{../paper/tables_polished/partial_table.tex}
@@ -130,12 +134,12 @@ As the baseline prior becomes diffuse with $\tau$ fixed, the unconstrained direc
 
 \begin{proof}[Proof of Proposition~\ref{prop:partial}]
 \emph{(i) No demonstrations.}
-The description error is $\operatorname{tr}\Lambda^{-1}=(d-k)\tau_0^2+k\tau^2$. In units of $\tau_0^2$, it is
+The error with the description is $\operatorname{tr}\Lambda^{-1}=(d-k)\tau_0^2+k\tau^2$. In units of $\tau_0^2$, it is
 \[
 d-k+\frac{k\tau^2}{\tau_0^2}\longrightarrow d-k
 \qquad\text{as }\tau_0\to\infty.
 \]
-If $0<k<d$, this limit lies strictly between $0$ and $d$, so by the diffuse-baseline limit of Section~\ref{app:specificity} the crossing converges to $d-(d-k)=k$. If $k=0$, the description leaves the prior unchanged and its ESS is zero.
+If $0<k<d$, this limit lies strictly between $0$ and $d$, so by the vague-baseline limit of Section~\ref{app:specificity} the crossing converges to $d-(d-k)=k$. If $k=0$, the description leaves the prior unchanged and its ESS is zero.
 
 \emph{(ii) Many demonstrations.}
 Applying the resolvent identity twice gives

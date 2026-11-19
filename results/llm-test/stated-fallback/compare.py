@@ -1,5 +1,5 @@
 """compare.py: the paper's stated-reliability runs (fallback unstated: "in which case the mean is unknown") against this
-rerun (fallback stated: uniform over 100..999), for GPT-6 Sol at low effort and Claude Haiku 5.5 at medium effort.
+rerun (fallback stated: uniform over 100..999), for GPT-6 Sol at low effort, Claude Haiku 5.5 at medium effort and Claude Opus 4.6 at high effort.
 
 For each stated chance (10%, 50%) and n (1, 2, 4):
   - the weight on the stated value, from the paper's regression (stated value, mean of the numbers shown, constant);
@@ -20,8 +20,9 @@ import llm_test as T
 T.S = 2000
 t = T.make_tasks(T.MAIN)
 K = 200
-ORIG = {"GPT-6 Sol, low": H.parent / "sol-check/replies-gpt-6-sol-low-bare", "Haiku 5.5, medium": H.parent / "haiku/replies-medium"}
-NEW = {"GPT-6 Sol, low": H / "replies-sol-low-bare", "Haiku 5.5, medium": H / "replies-haiku-medium"}
+ORIG = {"GPT-6 Sol, low": H.parent / "sol-check/replies-gpt-6-sol-low-bare", "Haiku 5.5, medium": H.parent / "haiku/replies-medium",
+        "Opus 4.6, high": H.parent / "haiku/replies-opus46-high"}
+NEW = {"GPT-6 Sol, low": H / "replies-sol-low-bare", "Haiku 5.5, medium": H / "replies-haiku-medium", "Opus 4.6, high": H / "replies-opus46-high"}
 CELLS = [(p, n) for p in (0.9, 0.5) for n in (1, 2, 4)]
 orig_index = {(c[0][3], c[1]): k for k, c in enumerate(T.REASON_CELLS) if c[0][1] == 10 and c[0][2] and c[0][3]}
 
