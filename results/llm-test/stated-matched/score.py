@@ -11,11 +11,15 @@ H = pathlib.Path(__file__).parent; sys.path.insert(0, str(H.parent)); sys.path.i
 import llm_test as T, analyze as A, reasoning as R, exact as E
 
 P = H.parent
-MODELS = [("GPT-6 Sol, low", "codex", P / "sol-check/replies-gpt-6-sol-low-bare", P / "stated-fallback/replies-sol-low-bare", H / "replies-sol-low"),
-          ("Haiku 5.5, medium", "dir", P / "haiku/replies-medium", P / "stated-fallback/replies-haiku-medium", H / "replies-haiku-medium"),
-          ("GPT-6 Sol, none", "codex", P / "sol-check/replies-gpt-6-sol-none-bare", P / "stated-fallback/replies-sol-none-bare", H / "replies-sol-none"),
+# The final runs (docs/jobs/active/llm-loose-ends/setup.md): GPT-6 Sol tool-free; Haiku 5.5 at high effort and Opus 4.6
+# without reasoning from the cloud runs. The first runs (Sol at low effort, Haiku at medium) follow.
+MODELS = [("GPT-6 Sol, high", "codex", P / "sol-check/replies-gpt-6-sol-high-notools", P / "stated-fallback/replies-sol-high-notools", H / "replies-sol-high-notools"),
           ("Opus 4.6, high", "dir", P / "haiku/replies-opus46-high", P / "stated-fallback/replies-opus46-high", H / "replies-opus46-high"),
-          ("Opus 4.6, none", "dir", P / "haiku/replies-opus46-none", P / "stated-fallback/replies-opus46-none", H / "replies-opus46-none")]
+          ("Haiku 5.5, high", "dir", P / "cloud/haiku-main", P / "cloud/haiku-fallback", P / "cloud/haiku-matched"),
+          ("GPT-6 Sol, none", "codex", P / "sol-check/replies-gpt-6-sol-none-notools", P / "stated-fallback/replies-sol-none-notools", H / "replies-sol-none-notools"),
+          ("Opus 4.6, none", "dir", P / "cloud/opus-none-main", P / "cloud/opus-none-fallback", P / "cloud/opus-none-matched"),
+          ("GPT-6 Sol, low", "codex", P / "sol-check/replies-gpt-6-sol-low-notools", P / "stated-fallback/replies-sol-low-notools", H / "replies-sol-low-notools"),
+          ("Haiku 5.5, medium", "dir", P / "haiku/replies-medium", P / "stated-fallback/replies-haiku-medium", H / "replies-haiku-medium")]
 t = {k: v[:200] for k, v in E.full.items()}
 T.S = 200
 none = T.REASON_CONDS[0]

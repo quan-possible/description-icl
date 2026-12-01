@@ -1,0 +1,14 @@
+2026-11-01T06:08:34.022371Z ERROR codex_models_manager::manager: failed to refresh available models: exceeded retry limit, last status: 429 Too Many Requests, request id: req_9a6e3f25f932401baa3c4263cd690c47
+{"type":"thread.started","thread_id":"01a195b9-575b-7ca2-8666-b6645b55140a"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Under-development features enabled: chronicle. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/brucenguyen/.codex/config.toml."}}
+{"type":"turn.started"}
+2026-11-01T06:08:44.789427Z ERROR rmcp::transport::worker: worker quit with fatal: unexpected server response: HTTP 429: {"jsonrpc":"2.0","id":null,"error":{"code":-32000,"message":"Rate limit exceeded: 100 requests per minute"}}, when send initialized notification
+2026-11-01T06:08:45.391434Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when UnexpectedServerResponse("HTTP 429: {\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32000,\"message\":\"Rate limit exceeded: 100 requests per minute\"}}")
+2026-11-01T06:08:46.851054Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when UnexpectedServerResponse("HTTP 429: {\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32000,\"message\":\"Rate limit exceeded: 100 requests per minute\"}}")
+2026-11-01T06:09:12.228574Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: HTTP error: 403 Forbidden, url: wss://chatgpt.com/backend-api/codex/responses
+2026-11-01T06:09:16.734001Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: HTTP error: 403 Forbidden, url: wss://chatgpt.com/backend-api/codex/responses
+{"type":"error","message":"Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a538bacd2ffc133d-YYC)"}
+2026-11-01T06:09:21.398060Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: HTTP error: 403 Forbidden, url: wss://chatgpt.com/backend-api/codex/responses
+{"type":"error","message":"Reconnecting... 3/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a538baeb0e10bee3-YYC)"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"H"}}
+{"type":"turn.completed","usage":{"input_tokens":29694,"cached_input_tokens":29440,"cache_write_input_tokens":0,"output_tokens":5,"reasoning_output_tokens":0}}

@@ -1,0 +1,15 @@
+{"type":"thread.started","thread_id":"01a1a9ea-2260-7bc1-a1b9-17ed3dac3b8f"}
+2026-11-05T04:14:16.439358Z ERROR codex_models_manager::manager: failed to refresh available models: exceeded retry limit, last status: 429 Too Many Requests, request id: req_5d2c1c737abc4661ac4ff46aeee8348c
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`."}}
+{"type":"turn.started"}
+2026-11-05T04:14:16.865858Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-11-05T04:14:17.624794Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-11-05T04:14:18.342255Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+{"type":"error","message":"Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a55907e2cf4dbedb-YYC)"}
+2026-11-05T04:14:19.312471Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+{"type":"error","message":"Reconnecting... 3/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a55907e86b6f01e8-YYC)"}
+2026-11-05T04:14:20.632222Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+{"type":"error","message":"Reconnecting... 4/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a55907f0a87c6af0-YYC)"}
+2026-11-05T04:14:26.362597Z ERROR codex_core::tools::router: error=code-mode host is disabled
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"440"}}
+{"type":"turn.completed","usage":{"input_tokens":18391,"cached_input_tokens":16256,"cache_write_input_tokens":0,"output_tokens":97,"reasoning_output_tokens":0}}

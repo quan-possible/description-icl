@@ -1,0 +1,13 @@
+{"type":"thread.started","thread_id":"01a1a9ee-bb5b-7d90-9e51-680aeaa0f7ef"}
+2026-11-05T04:19:17.681016Z ERROR codex_models_manager::manager: failed to refresh available models: exceeded retry limit, last status: 429 Too Many Requests, request id: req_ade080b5da684c878e195509e7f2e905
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`."}}
+{"type":"turn.started"}
+2026-11-05T04:19:18.197489Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-11-05T04:19:18.839864Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-11-05T04:19:19.528751Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+{"type":"error","message":"Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5590f3d6f0cbec7-YYC)"}
+2026-11-05T04:19:20.383335Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+{"type":"error","message":"Reconnecting... 3/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5590f42cab0bec7-YYC)"}
+2026-11-05T04:19:25.431348Z ERROR codex_core::tools::router: error=code-mode host is disabled
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"585"}}
+{"type":"turn.completed","usage":{"input_tokens":18583,"cached_input_tokens":14336,"cache_write_input_tokens":0,"output_tokens":161,"reasoning_output_tokens":0}}

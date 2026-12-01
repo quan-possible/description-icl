@@ -22,9 +22,20 @@ NOTES = [c for c in F.CELLS if c[0] != "none"]
 TOOLS = ('"command_execution"', '"mcp_tool_call"', '"collab_tool_call"', '"web_search"', '"file_change"')
 
 
+API = {}  # api_run.py files (lines with id "sort:K"), read once each; a later line for an id replaces an earlier one
+
+
 def reply(d, k):
-    """The reply text of prompt k in folder d and its reasoning tokens (Codex .txt/.jsonl, or Claude Code .json). A Codex
-    reply that called a tool counts as missing: the model may have computed its answer in code."""
+    """The reply text of prompt k in folder d and its reasoning tokens (Codex .txt/.jsonl, Claude Code .json, or an
+    api_run.py .jsonl file named in place of the folder). A Codex reply that called a tool counts as missing: the model
+    may have computed its answer in code."""
+    if str(d).endswith(".jsonl"):
+        if d not in API:
+            API[d] = {}
+            for line in open(H / d):
+                r = json.loads(line); API[d][int(r["id"].split(":")[1])] = r
+        r = API[d].get(k)
+        return (r["answer"], r.get("tokens") or 0) if r and r.get("finish") != "length" else (None, np.nan)
     f = H / d / str(k)
     if f.with_suffix(".txt").exists() and f.with_suffix(".txt").stat().st_size:
         log = open(f.with_suffix(".jsonl"), errors="ignore").read() if f.with_suffix(".jsonl").exists() else ""

@@ -1,0 +1,39 @@
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{6}{c}{$c=36$} & \multicolumn{6}{c}{$c=4$} \\
+\cmidrule(lr){2-7} \cmidrule(lr){8-13}
+& $n=0$ & $1$ & $2$ & $4$ & $8$ & $16$ & $n=0$ & $1$ & $2$ & $4$ & $8$ & $16$ \\
+\midrule
+Reference & $1.8$ & $3.8$ & $5.0$ & $8.5$ & $19.7$ & $20.1$ & $1.4$ & $2.1$ & $1.9$ & $2.4$ & $5.0$ & $4.1$ \\
+ & {\scriptsize$[1.4,2.4]$} & {\scriptsize$[2.9,4.8]$} & {\scriptsize$[4.0,6.1]$} & {\scriptsize$[4.4,13]$} & {\scriptsize$[16,23]$} & {\scriptsize$[15,27]$} & {\scriptsize$[1.0,1.8]$} & {\scriptsize$[1.5,2.6]$} & {\scriptsize$[1.4,2.8]$} & {\scriptsize$[1.6,3.4]$} & {\scriptsize$[2.7,8.5]$} & {\scriptsize$[1.6,8.3]$} \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{With reasoning}} \\
+GPT-6 Sol (high) & $1.8$ & $3.8$ & $5.0$ & $8.5$ & $19.6$ & $20.1$ & $1.4$ & $2.1$ & $1.9$ & $2.4$ & $5.0$ & $3.0$ \\
+ & {\scriptsize$[1.4,2.4]$} & {\scriptsize$[2.9,4.8]$} & {\scriptsize$[4.0,6.1]$} & {\scriptsize$[4.4,13]$} & {\scriptsize$[15,23]$} & {\scriptsize$[15,27]$} & {\scriptsize$[1.0,1.8]$} & {\scriptsize$[1.5,2.6]$} & {\scriptsize$[1.4,2.8]$} & {\scriptsize$[1.6,3.3]$} & {\scriptsize$[2.7,8.5]$} & {\scriptsize$[-0.1,7.6]$} \\
+GPT-6.1 Terra (high) & $1.8$ & $3.8$ & $5.1$ & $8.4$ & $19.7$ & $19.9$ & $1.4$ & $2.1$ & $1.9$ & $2.4$ & $5.0$ & $4.1$ \\
+ & {\scriptsize$[1.4,2.4]$} & {\scriptsize$[2.9,4.8]$} & {\scriptsize$[4.0,6.2]$} & {\scriptsize$[4.4,13]$} & {\scriptsize$[16,23]$} & {\scriptsize$[15,27]$} & {\scriptsize$[1.0,1.8]$} & {\scriptsize$[1.5,2.6]$} & {\scriptsize$[1.4,2.8]$} & {\scriptsize$[1.6,3.3]$} & {\scriptsize$[2.7,8.4]$} & {\scriptsize$[1.6,8.3]$} \\
+Opus 4.6 (high) & $1.7$ & $3.5$ & $5.0$ & $8.5$ & $20.4$ & $17.8$ & $1.3$ & $2.0$ & $1.8$ & $2.4$ & $4.6$ & $3.3$ \\
+ & {\scriptsize$[1.3,2.3]$} & {\scriptsize$[2.7,4.5]$} & {\scriptsize$[4.0,6.1]$} & {\scriptsize$[4.4,13]$} & {\scriptsize$[16,23]$} & {\scriptsize$[13,25]$} & {\scriptsize$[1.0,1.7]$} & {\scriptsize$[1.4,2.5]$} & {\scriptsize$[1.4,2.7]$} & {\scriptsize$[1.6,3.3]$} & {\scriptsize$[2.2,7.9]$} & {\scriptsize$[0.7,7.1]$} \\
+Gemma 4 31B & $1.8$ & $3.8$ & $5.0$ & $8.1$ & $19.6$ & $19.4$ & $1.4$ & $2.1$ & $1.9$ & $2.4$ & $4.8$ & $3.8$ \\
+ & {\scriptsize$[1.4,2.4]$} & {\scriptsize$[2.9,4.8]$} & {\scriptsize$[4.0,6.0]$} & {\scriptsize$[4.1,13]$} & {\scriptsize$[15,23]$} & {\scriptsize$[14,27]$} & {\scriptsize$[1.0,1.8]$} & {\scriptsize$[1.5,2.6]$} & {\scriptsize$[1.4,2.8]$} & {\scriptsize$[1.6,3.3]$} & {\scriptsize$[2.6,8.3]$} & {\scriptsize$[1.4,7.6]$} \\
+\addlinespace
+Qwen3.8 27B (medium) & $1.8$ & $3.4$ & $3.5$ & $2.3$ & $-0.4$ & $19.6$ & $1.4$ & $2.0$ & $1.6$ & $1.8$ & $-1.9$ & $4.0$ \\
+Qwen3.5 9B & $1.8$ & $3.7$ & $3.9$ & $4.2$ & $10.6$ & $11.7$ & $1.4$ & $1.9$ & $1.9$ & $1.8$ & $3.5$ & $-2.7$ \\
+gpt-oss-20b (medium) & $1.8$ & $2.7$ & $1.9$ & $1.2$ & $-0.7$ & $-4.7$ & $1.4$ & $1.8$ & $0.5$ & $0.5$ & $-0.2$ & $-5.2$ \\
+Haiku 5.5 (high) & $1.7$ & $3.3$ & $4.4$ & $5.6$ & $11.6$ & $8.0$ & $1.3$ & $1.9$ & $1.5$ & $1.9$ & $2.1$ & $2.0$ \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Without reasoning}} \\
+GPT-6 Sol & $1.7$ & $1.0$ & $1.4$ & $1.0$ & $2.6$ & $3.1$ & $1.3$ & $0.8$ & $0.8$ & $0.5$ & $0.8$ & $1.1$ \\
+ & {\scriptsize$[1.3,2.3]$} & {\scriptsize$[0.6,1.6]$} & {\scriptsize$[0.9,2.0]$} & {\scriptsize$[0.7,1.4]$} & {\scriptsize$[0.9,5.8]$} & {\scriptsize$[1.1,6.4]$} & {\scriptsize$[1.0,1.7]$} & {\scriptsize$[0.6,1.2]$} & {\scriptsize$[0.6,1.0]$} & {\scriptsize$[0.3,0.8]$} & {\scriptsize$[0.0,1.9]$} & {\scriptsize$[-0.5,3.0]$} \\
+GPT-6.1 Terra & $1.7$ & $2.2$ & $2.4$ & $5.9$ & $6.2$ & $10.6$ & $1.3$ & $1.6$ & $1.7$ & $1.4$ & $2.5$ & $1.0$ \\
+ & {\scriptsize$[1.3,2.3]$} & {\scriptsize$[1.7,2.9]$} & {\scriptsize$[1.7,3.6]$} & {\scriptsize$[3.5,9.5]$} & {\scriptsize$[3.2,12]$} & {\scriptsize$[7.2,13]$} & {\scriptsize$[1.0,1.7]$} & {\scriptsize$[1.0,2.2]$} & {\scriptsize$[1.2,2.4]$} & {\scriptsize$[0.9,1.9]$} & {\scriptsize$[1.3,4.9]$} & {\scriptsize$[-0.9,3.1]$} \\
+Opus 4.6 & $1.7$ & $1.0$ & $1.3$ & $2.5$ & $2.9$ & $3.7$ & $1.3$ & $0.9$ & $1.1$ & $0.6$ & $-0.2$ & $0.6$ \\
+ & {\scriptsize$[1.3,2.3]$} & {\scriptsize$[0.6,1.7]$} & {\scriptsize$[0.7,1.9]$} & {\scriptsize$[1.8,3.4]$} & {\scriptsize$[1.4,6.7]$} & {\scriptsize$[2.0,6.7]$} & {\scriptsize$[1.0,1.7]$} & {\scriptsize$[0.6,1.5]$} & {\scriptsize$[0.7,1.5]$} & {\scriptsize$[0.1,1.2]$} & {\scriptsize$[-0.5,0.6]$} & {\scriptsize$[-0.5,2.4]$} \\
+Gemma 4 31B & $1.7$ & $0.2$ & $0.0$ & $0.5$ & $-0.5$ & $-3.1$ & $1.3$ & $0.2$ & $0.0$ & $0.1$ & $-0.8$ & $-3.3$ \\
+ & {\scriptsize$[1.3,2.3]$} & {\scriptsize$[0.0,0.6]$} & {\scriptsize$[0.0,0.0]$} & {\scriptsize$[0.3,0.9]$} & {\scriptsize$[-1.0,-0.2]$} & {\scriptsize$[-5.2,-1.6]$} & {\scriptsize$[1.0,1.7]$} & {\scriptsize$[0.0,0.5]$} & {\scriptsize$[0.0,0.0]$} & {\scriptsize$[-0.1,0.3]$} & {\scriptsize$[-1.3,-0.4]$} & {\scriptsize$[-5.6,-1.9]$} \\
+\addlinespace
+Qwen3.8 27B & $\le1.0$ & $0.5$ & $-0.7$ & $-0.5$ & $-0.2$ & $-4.8$ & $\le1.0$ & $0.5$ & $-0.7$ & $-1.3$ & $-2.1$ & $-8.5$ \\
+Qwen3.5 9B & $3.1$ & $1.5$ & $\le-1.0$ & $\le-3.0$ & $-2.2$ & $-4.9$ & $2.1$ & $0.3$ & $\le-1.0$ & $\le-3.0$ & $-4.1$ & $-8.9$ \\
+gpt-oss-20b & $1.9$ & $1.1$ & $-0.1$ & $-1.5$ & $-3.9$ & $-12.0$ & $1.6$ & $1.0$ & $-0.2$ & $-1.8$ & $-4.2$ & $-12.2$ \\
+\bottomrule
+\end{tabular}

@@ -1,5 +1,5 @@
 % Figure 1: how the paper reads a prompt, and what sets a description's ESS.
-% Compile: latexmk -cd -pdf -interaction=nonstopmode -halt-on-error docs/paper/figs/overview.tex
+% Compile: latexmk -cd -pdf -interaction=nonstopmode -halt-on-error docs/paper/figs/overview_sq.tex
 % ESS values in (b) are copied from ess_curve_sq.csv (d = 5, a0 = 10, n = 0): 5.9, 106, 4.7. Prior shapes are sketches.
 %
 % Style: the Editorial Neutral system ($visualization-design DESIGN.md), its SVG
@@ -28,136 +28,146 @@
 \definecolor{bluestroke}{HTML}{7F9FC4}
 
 \tikzset{
-  vd/.style={font=\footnotesize, text=ink, line width=0.65pt},
-  node/.style={rounded corners=3.5pt, line width=0.65pt, minimum height=6mm,
-    minimum width=10mm, inner sep=2pt, text=ink},
+  vd/.style={font=\small, text=ink, line width=0.65pt},
+  node/.style={rounded corners=3.5pt, line width=0.65pt, minimum height=6.6mm,
+    minimum width=10mm, inner sep=2.4pt, text=ink},
   box-gray/.style={node, fill=gray, draw=graystroke},
   box-green/.style={node, fill=green, draw=greenstroke},
   box-blue/.style={node, fill=blue, draw=bluestroke},
   brace/.style={decorate, decoration={brace, amplitude=3pt, raise=1.5mm}, draw=axis, line width=0.6pt},
-  lbl/.style={font=\scriptsize, text=inkmuted, align=center},
-  header/.style={font=\scriptsize, text=inkmuted, anchor=west, inner sep=0pt},
-  panel/.style={font=\footnotesize, text=ink, anchor=west, inner sep=0pt},
-  note/.style={font=\scriptsize, anchor=west, align=left},
+  lbl/.style={font=\footnotesize, text=inkmuted, align=center},
+  header/.style={font=\scriptsize, text=inkmuted, anchor=west, inner sep=0pt},  % lane headers in small capitals, as in the design system's diagram example
+  panel/.style={font=\small, text=ink, anchor=west, inner sep=0pt},
+  rowname/.style={font=\small, text=ink, anchor=west, inner sep=0pt},
+  eg/.style={font=\footnotesize, text=inkmuted, anchor=west, inner sep=0pt, align=left},
+  rowpar/.style={font=\footnotesize, text=inkmuted, anchor=west, inner sep=0pt},
+  hair/.style={draw=grid, line width=0.65pt},
 }
 
-% Inter's Type 1 hyphen carries wide side bearings at small sizes; tighten it.
-\newcommand{\hy}{\kern-0.09em-\kern-0.09em}
-
-% One example = one tick, in groups of ten. #1 anchor, #2 whole examples, #3 fraction of the last.
-\newcommand{\pitch}{0.63mm}
-\newcommand{\gap}{0.35mm}
-\newcommand{\sq}{0.44mm}
-\newcommand{\tick}{2.4mm}
-\newcommand{\exbar}[3]{%
-  \foreach \i in {1,...,#2} {\fill[bluestroke] ($(#1)+({(\i-1)*\pitch + int((\i-1)/10)*\gap}, -\tick/2)$) rectangle +(\sq, \tick);}
-  \fill[bluestroke] ($(#1)+({#2*\pitch + int(#2/10)*\gap}, -\tick/2)$) rectangle +({#3*\sq}, \tick);
+% The ESS as a bar in the design system's bar style (light fill, stroke), 0.45 mm per demonstration, so the three bars share a left edge and their lengths compare.
+% #1 anchor (left end, mid height), #2 the ESS.
+\newcommand{\unit}{0.45mm}
+\newcommand{\exbar}[2]{%
+  \path[fill=blue, draw=bluestroke, line width=0.65pt, rounded corners=1.1pt] ($(#1)+(0,-1.7mm)$) rectangle ($(#1)+({#2*\unit},1.7mm)$);
+  \node[rowname] at ($(#1)+({#2*\unit+1.8mm},0)$) {#2};
 }
 
-% A prior sketch on a 30 mm axis (w from -3 to 3); the description states m = 1.2.
-% #1 anchor (left end of the axis), #2 the relevant-description component,
-% #3 the irrelevant-description component (0 when reliable).
+% A prior on a 50 mm axis (w from -3 to 3); the description states m = 1.5, a tick on the axis. Widths are to
+% scale with the dashed prior (tau_0^2 = 10 drawn with s.d. 1, so tau = 1 has s.d. 0.316 and tau = 0.1 has 0.0316);
+% heights are not: every description's prior is drawn to the same peak.
+% #1 anchor (left end of the axis), #2 the prior when the description is about the right task,
+% #3 its part when the description is about the wrong task (0 when reliable).
 \newcommand{\prior}[3]{%
-  \begin{scope}[shift={(#1)}, x=5mm, y=1.15mm]
-    \fill[green, domain=-3:3, samples=160, smooth] plot ({\x+3}, {#2 + #3}) -- (6,0) -- (0,0) -- cycle;
-    \fill[pink, domain=-3:3, samples=60, smooth] plot ({\x+3}, {#3}) -- (6,0) -- (0,0) -- cycle;
+  \begin{scope}[shift={(#1)}, x=8.33mm, y=1.7mm]
+    \fill[green, domain=-3:3, samples=801] plot ({\x+3}, {#2 + #3}) -- (6,0) -- (0,0) -- cycle;
+    \fill[pinkstroke!55!white, domain=-3:3, samples=60, smooth] plot ({\x+3}, {#3}) -- (6,0) -- (0,0) -- cycle;
     \draw[axis, dash pattern=on 2pt off 1.5pt, line width=0.6pt, domain=-3:3, samples=60, smooth]
       plot ({\x+3}, {3*exp(-\x*\x/2)});
-    \draw[greenstroke, line width=0.65pt, domain=-3:3, samples=160, smooth] plot ({\x+3}, {#2 + #3});
+    \draw[greenstroke, line width=0.65pt, domain=-3:3, samples=801] plot ({\x+3}, {#2 + #3});
     \def\wrong{#3}\def\none{0}%
     \ifx\wrong\none\else
       \draw[pinkstroke, line width=0.65pt, domain=-3:3, samples=60, smooth] plot ({\x+3}, {#3});
     \fi
     \draw[axis, line width=0.6pt] (0,0) -- (6,0);
-    \draw[axis, line width=0.6pt] (4.2,0) -- (4.2,-0.8) node[below, lbl, inner sep=1pt] {$m$};
+    \draw[inkmuted, line width=0.6pt] (4.5,0) -- ++(0,-1.7mm);  % m, the point the description states, as a tick on the axis
   \end{scope}
 }
 
-% The true task on a prior's axis. #1 anchor (left end of the axis), #2 its position in w (-3 to 3), #3 color.
-\newcommand{\truetask}[3]{%
-  \begin{scope}[shift={(#1)}, x=5mm, y=1.15mm]
-    \fill[#3] ({#2+3}, 0) circle (0.42mm);
+% The task w on a prior's axis, named under its dot in every row. #1 anchor (left end of the axis), #2 its
+% position (-3 to 3), #3 color, #4 the label.
+\newcommand{\task}[4]{%
+  \begin{scope}[shift={(#1)}, x=8.33mm, y=1.7mm]
+    \fill[#3] ({#2+3}, 0) circle (0.55mm);
+    \node[lbl, text=#3, inner sep=0pt, anchor=north] at ($({#2+3}, 0)+(0,-2.5mm)$) {#4};
   \end{scope}
 }
 
 \begin{document}
 \begin{tikzpicture}[vd]
 
+  % Three columns run through both panels: text from 6 mm, the prior from 61 mm, the ESS from 125 mm.
+
   % ---------- (a) the prompt as Bayesian inference, and the ESS ----------
-  \node[panel, font=\footnotesize] at (0,0) {(a)};
+  \node[panel] at (0,0) {(a)};
   \node[header] at (6mm,0) {A PROMPT, READ AS BAYESIAN INFERENCE};
 
-  \node[box-green, anchor=north west] (d) at (0,-4.5mm) {description: $w \approx m$};
-  \node[box-blue, right=1.2mm of d]  (e1) {$x_1, y_1$};
-  \node[box-blue, right=1.2mm of e1] (e2) {$x_2, y_2$};
-  \node[right=0.3mm of e2, text=inkmuted] (ed) {$\cdots$};
-  \node[box-blue, right=0.3mm of ed] (en) {$x_n, y_n$};
-  \node[box-gray, right=1.2mm of en, minimum width=8mm] (q) {$x \;\; ?$};
+  \node[box-green, anchor=north west] (d) at (6mm,-5mm) {description: $w \approx m$};
+  \node[box-blue, right=1.4mm of d]  (e1) {$x_1, y_1$};
+  \node[box-blue, right=1.4mm of e1] (e2) {$x_2, y_2$};
+  \node[right=0.4mm of e2, text=inkmuted] (ed) {$\cdots$};
+  \node[box-blue, right=0.4mm of ed] (en) {$x_n, y_n$};
+  \node[box-gray, right=1.4mm of en, minimum width=9mm] (q) {$x \;\; ?$};
 
   \draw[brace] (d.south east) -- node[below=9pt, lbl] {a prior: $w$ is\\near $m$} (d.south west);
   \draw[brace] (en.south east) -- node[below=9pt, lbl] {demonstrations that\\update the posterior} (e1.south west);
   \draw[brace] (q.south east) -- node[below=9pt, lbl] {predict $y$} (q.south west);
 
-  \node[box-green, right=9mm of q] (d2) {description};
-  \node[right=1.2mm of d2, font=\normalsize] (eq) {$=$};
-  \node[box-blue, right=1.2mm of eq] (k1) {$x_1, y_1$};
-  \node[right=0.3mm of k1, text=inkmuted] (kd) {$\cdots$};
-  \node[box-blue, right=0.3mm of kd] (kk) {$x_t, y_t$};
-  \node[header] at (d2.west |- 0,0) {THE DESCRIPTION'S ESS};
+  \node[header] at (125mm,0) {THE DESCRIPTION'S ESS};
+  \node[box-green, anchor=north west] (d2) at (125mm,-5mm) {description};
+  \node[right=1.4mm of d2, font=\normalsize] (eq) {$=$};
+  \node[box-blue, right=1.4mm of eq] (k1) {$x_1, y_1$};
+  \node[right=0.4mm of k1, text=inkmuted] (kd) {$\cdots$};
+  \node[box-blue, right=0.4mm of kd] (kk) {$x_t, y_t$};
   \draw[brace] (kk.south east) -- node[below=9pt, lbl]
-    {$t$ = ESS: the number of demonstrations\\that lower the error as much\\as the description does}
+    {$t$ = ESS, its effective sample size:\\the number of demonstrations that lower\\the error as much as the description does}
     (d2.south west);
-  \draw[grid, line width=0.65pt] ($(q.east)!0.5!(d2.west) + (0,1mm)$) -- ++(0,-16mm);
+  \draw[hair] ($(q.east)!0.5!(d2.west) + (0,1mm)$) -- ++(0,-19mm);
 
-  % ---------- (b) what sets the worth ----------
-  \node[panel, font=\footnotesize] at (0,-28mm) {(b)};
-  \node[header] at (6mm,-28mm) {PRIOR ON $w$\quad\tikz[baseline=-0.6mm]\fill[ink] (0,0) circle (0.42mm); TRUE TASK};
-  \node[header] at (62mm,-28mm) {ESS (DEMONSTRATIONS)};
-  \node[note, text=inksubtle, anchor=east] at (146mm,-28mm)
-    {each \tikz[baseline=0.3mm]\fill[bluestroke] (0,0) rectangle (\sq,\tick); is one demonstration};
+  % ---------- (b) three descriptions: the prior each gives, and its ESS ----------
+  % One row per description, 28 mm tall. Every mark is labelled where it is drawn: the two curves once, in the
+  % first row, each on its own side; the point m the description states and the task w in every row; the ticks by the number beside them.
+  \begin{scope}[yshift=6mm]
+  \node[panel] at (0,-40mm) {(b)};
+  \node[header] at (6mm,-40mm) {A DESCRIPTION};
+  \node[header] at (61mm,-40mm) {ITS PRIOR ON $w$};
+  \node[header] at (125mm,-40mm) {ITS ESS (DEMONSTRATIONS)};
+  \draw[hair] (0,-43.8mm) -- (185mm,-43.8mm);
+  \draw[hair] (0,-71.8mm) -- (185mm,-71.8mm);
+  \draw[hair] (0,-99.8mm) -- (185mm,-99.8mm);
 
-  \coordinate (r1) at (0,-41mm);
-  \coordinate (r2) at (0,-56mm);
-  \coordinate (r3) at (0,-71mm);
+  \coordinate (r1) at (61mm,-64.4mm);   % each axis sits 20.6 mm below its row's top
+  \coordinate (r2) at (61mm,-92.4mm);
+  \coordinate (r3) at (61mm,-120.4mm);
 
-  % Both reliable priors peak at the same height, so width alone shows specificity. The irrelevant component is
-  % drawn small (a quarter of the baseline's height; its true weight is a tenth), so it reads as the rare case.
-  \prior{r1}{8*exp(-(\x-1.2)*(\x-1.2)/(2*0.1))}{0}
-  \prior{r2}{8*exp(-(\x-1.2)*(\x-1.2)/(2*0.0144))}{0}
-  \prior{r3}{7.2*exp(-(\x-1.2)*(\x-1.2)/(2*0.0144))}{0.75*exp(-\x*\x/2)}
+  % Both reliable priors peak at the same height, so width alone shows specificity. The wrong-task part is drawn
+  % small (a quarter of the dashed prior's height; its true weight is a tenth), so it reads as the rare case.
+  \prior{r1}{8*exp(-(\x-1.5)*(\x-1.5)/(2*0.1))}{0}
+  \prior{r2}{8*exp(-(\x-1.5)*(\x-1.5)/(2*0.001))}{0}
+  \prior{r3}{7.2*exp(-(\x-1.5)*(\x-1.5)/(2*0.001))}{0.75*exp(-\x*\x/2)}
+  \node[lbl, text=inkmuted, anchor=south, inner sep=0pt] at ($(r1)+(20mm,6.9mm)$) {with no\\description};
+  \node[lbl, text=greenstroke, anchor=west, align=left, inner sep=0pt] at ($(r1)+(42mm,8.6mm)$) {with the\\description};
 
-  % The true task sits under the description's prior: somewhere inside the broad one, at m under the specific
-  % one, and, for the unreliable description, at m nine times in ten and elsewhere one time in ten (pink).
-  \truetask{r1}{0.9}{ink}
-  \truetask{r2}{1.36}{ink}
-  \truetask{r3}{1.36}{ink}
-  \truetask{r3}{-1.5}{pinkstroke}
-  \node[lbl, text=pinkstroke, inner sep=1pt, anchor=north] at ($(r3)+(7.5mm,-0.9mm)$) {1 in 10};
+  % The task w sits under the description's prior: within about tau of m under the broad one, at m (to the
+  % drawing's precision) under the specific one, and, for the unreliable description, there nine times in ten and
+  % somewhere under the dashed prior one time in ten (pink).
+  \task{r1}{2.1}{ink}{$w$}
+  \node[lbl, inner sep=0pt, anchor=north] at ($(r1)+(4.5*8.33mm,-2.5mm)$) {$m$};
+  \task{r2}{1.52}{ink}{$w \approx m$}
+  \task{r3}{1.52}{ink}{$w \approx m$, 9 times in 10}
+  \task{r3}{-2.1}{pinkstroke}{$w$, 1 time in 10}
 
-  % Each row: the prior with its two parameters, the kind of description, and one such instruction in words.
-  % The instructions are illustrations only (the ESS values are the Gaussian model's).
-  \node[note, text=inksubtle, anchor=north west, inner sep=0pt] at ($(r1)+(0,9.6mm)$) {$\tau = 1$\\$p = 1$};
-  \node[note, text=inksubtle, anchor=north west, inner sep=0pt] at ($(r2)+(0,9.6mm)$) {$\tau = 0.1$\\$p = 1$};
-  \node[note, text=inksubtle, anchor=north west, inner sep=0pt] at ($(r3)+(0,9.6mm)$) {$\tau = 0.1$\\\textcolor{pinkstroke}{$p = 0.9$}};
+  % Each row: what kind of description it is, one such instruction in words (illustrations only; the ESS values
+  % are the Gaussian model's), and its two parameters. The text is centred on the row's middle, 14 mm below its top.
+  \node[rowname] at (6mm,-52.8mm) {broad, reliable};
+  \node[eg]      at (6mm,-57.8mm) {``Write this report as an accountant.''};
+  \node[rowpar]  at (6mm,-62.6mm) {s.d.\ $\tau$ = 1,\enspace reliability $p$ = 1};
 
-  \node[note] at ($(r1)+(32mm,3mm)$) {broad, reliable};
-  \node[note] at ($(r2)+(32mm,3mm)$) {specific, reliable};
-  \node[note] at ($(r3)+(32mm,3mm)$) {specific, \textcolor{pinkstroke}{90\% reliable}};
+  \node[rowname] at (6mm,-80.8mm) {specific, reliable};
+  \node[eg]      at (6mm,-85.8mm) {``Write this report in these ten steps: \dots''};
+  \node[rowpar]  at (6mm,-90.6mm) {s.d.\ $\tau$ = 0.1,\enspace reliability $p$ = 1};
 
-  \node[note, text=inkmuted] at ($(r1)+(32mm,-0.6mm)$) {e.g.\ ``Write this report as an accountant.''};
-  \node[note, text=inkmuted] at ($(r2)+(32mm,-0.6mm)$) {e.g.\ ``Write this report in these ten steps: \dots''};
-  \node[note, text=inkmuted] at ($(r3)+(32mm,-0.6mm)$) {e.g.\ the same steps, about the wrong task one time in ten};
+  \node[rowname] at (6mm,-106.7mm) {specific, \textcolor{pinkstroke}{90\% reliable}};
+  \node[eg]      at (6mm,-111.7mm) {``Write this report in these ten steps: \dots''};
+  \node[eg, text=pinkstroke] at (6mm,-115.9mm) {about the wrong task 1 time in 10};
+  \node[rowpar]  at (6mm,-120.7mm) {s.d.\ $\tau$ = 0.1,\enspace \textcolor{pinkstroke}{reliability $p$ = 0.9}};
 
-  \coordinate (b1) at ($(r1)+(62mm,3mm)$);
-  \coordinate (b2) at ($(r2)+(62mm,3mm)$);
-  \coordinate (b3) at ($(r3)+(62mm,3mm)$);
-  \exbar{b1}{5}{0.9}
-  \exbar{b2}{105}{0.9}
-  \exbar{b3}{4}{0.7}
-  \node[note] at ($(b1)+(5.9*\pitch+0*\gap+1mm,0)$) {5.9};
-  \node[note] at ($(b2)+(106*\pitch+10*\gap+1mm,0)$) {106};
-  \node[note] at ($(b3)+(4.7*\pitch+0*\gap+1mm,0)$) {4.7};
-
+  % The ESS as a bar: 5.9, 106 and 4.7 demonstrations (ess_curve_sq.csv), each on the row's middle.
+  \draw[axis, line width=0.6pt] (125mm,-49.8mm) -- (125mm,-121.8mm);  % the bars' shared zero line
+  \exbar{125mm,-57.8mm}{5.9}
+  \exbar{125mm,-85.8mm}{106}
+  \exbar{125mm,-113.8mm}{4.7}
+  \end{scope}
+  \path (0,2.8mm) (185mm,-122mm);  % the figure's top margin, its width and its bottom margin
 
 \end{tikzpicture}
 \end{document}

@@ -1,0 +1,188 @@
+
+GPT-6 Sol, low (first run, code tool offered)
+  rules at n=4, c=36: 61 replies; reference 89%, description only 3%, none 8%
+  rules at n=4, c=1: 124 replies; reference 100%
+  p=0.5 open  : weights 0.49 0.46 0.40; within 2 of reference  10%, of fixed weights  89%; closer to reference   2% of 428; slope 0.01 [-0.09, 0.12] on 269 replies; answered 1.000
+  p=0.5 stated: weights 0.58 0.59 0.59; within 2 of reference  90%, of fixed weights  13%; closer to reference  94% of 428; slope 0.96 [0.84, 1.04] on 269 replies; answered 1.000
+  p=0.9 open  : weights 0.90 0.86 0.71; within 2 of reference  52%, of fixed weights  86%; closer to reference  14% of 14; slope 0.31 [-0.31, 0.83] on 269 replies; answered 1.000
+  p=0.9 stated: weights 0.88 0.83 0.80; within 2 of reference  89%, of fixed weights  52%; closer to reference 100% of 14; slope 0.85 [0.68, 0.95] on 269 replies; answered 1.000
+
+Haiku 5.5, medium (first run)
+  rules at n=4, c=36: 61 replies; reference 100%
+  rules at n=4, c=1: 124 replies; reference 99%, demonstrations only 1%
+  p=0.5 open  : weights 0.55 0.56 0.46; within 2 of reference  23%, of fixed weights  58%; closer to reference  32% of 428; slope 0.22 [-0.03, 0.46] on 269 replies; answered 1.000
+  p=0.5 stated: weights 0.62 0.60 0.63; within 2 of reference  58%, of fixed weights  14%; closer to reference  91% of 428; slope 0.98 [0.81, 1.16] on 269 replies; answered 1.000
+  p=0.5 mixed : median ESS 0.6 [0.3, 1.0] per n [0.5 0.6 0.6]; within 2 of reference: relevant 58%, irrelevant 52%; relevant arm alone 4.2
+  p=0.9 open  : weights 0.79 0.93 0.89; within 2 of reference  78%, of fixed weights  44%; closer to reference  14% of 14; slope 0.25 [-0.33, 1.01] on 269 replies; answered 1.000
+  p=0.9 stated: weights 0.89 0.84 0.80; within 2 of reference  85%, of fixed weights  42%; closer to reference  50% of 14; slope 0.96 [0.42, 1.36] on 269 replies; answered 1.000
+  p=0.9 mixed : median ESS 3.2 [2.3, 4.2] per n [2.9 3.2 3.2]; within 2 of reference: relevant 85%, irrelevant 60%; relevant arm alone 15.1
+
+GPT-6 Sol, none
+  rules at n=4, c=36: 61 replies; reference 3%, swapped 7%, description only 2%, demonstrations only 15%, one more demonstration 8%, none 66%
+  rules at n=4, c=1: 124 replies; reference 33%, demonstrations only 7%, none 60%
+  p=0.5 open  : weights 0.41 0.22 0.09; within 2 of reference   7%, of fixed weights  23%; closer to reference   5% of 428; slope -0.24 [-0.43, -0.04] on 269 replies; answered 1.000
+  p=0.5 stated: weights 0.40 0.17 0.06; within 2 of reference   6%, of fixed weights  17%; closer to reference   8% of 428; slope -0.19 [-0.46, 0.02] on 269 replies; answered 1.000
+  p=0.5 mixed : median ESS 0.2 [0.0, 0.3] per n [0.  0.3 0.2]; within 2 of reference: relevant 6%, irrelevant 18%; relevant arm alone 0.9
+  p=0.9 open  : weights 0.76 0.55 0.30; within 2 of reference  21%, of fixed weights  22%; closer to reference  71% of 14; slope 0.08 [-0.85, 0.61] on 269 replies; answered 1.000
+  p=0.9 stated: weights 0.57 0.45 0.14; within 2 of reference  22%, of fixed weights  18%; closer to reference  79% of 14; slope 0.26 [-0.41, 0.83] on 269 replies; answered 1.000
+  p=0.9 mixed : median ESS 1.0 [0.8, 1.5] per n [1.  1.4 1. ]; within 2 of reference: relevant 22%, irrelevant 17%; relevant arm alone 2.1
+
+GPT-6 Sol, low
+  rules at n=4, c=36: 61 replies; reference 98%, none 2%
+  rules at n=4, c=1: 124 replies; reference 99%, none 1%
+  p=0.5 open  : weights 0.49 0.47 0.44; within 2 of reference  11%, of fixed weights  98%; closer to reference   0% of 428; slope 0.02 [0.00, 0.05] on 269 replies; answered 1.000
+  p=0.5 stated: weights 0.58 0.56 0.61; within 2 of reference  81%, of fixed weights  15%; closer to reference  91% of 428; slope 1.07 [0.98, 1.16] on 269 replies; answered 1.000
+  p=0.5 mixed : median ESS 0.7 [0.4, 1.1] per n [0.6 0.7 0.9]; within 2 of reference: relevant 81%, irrelevant 77%; relevant arm alone 4.4
+  p=0.9 open  : weights 0.89 0.85 0.80; within 2 of reference  53%, of fixed weights  92%; closer to reference   0% of 14; slope -0.03 [-0.11, 0.10] on 269 replies; answered 1.000
+  p=0.9 stated: weights 0.86 0.84 0.80; within 2 of reference  78%, of fixed weights  59%; closer to reference 100% of 14; slope 0.78 [0.64, 0.85] on 269 replies; answered 1.000
+  p=0.9 mixed : median ESS 5.1 [3.9, 6.6] per n [3.7 5.1 8.6]; within 2 of reference: relevant 78%, irrelevant 72%; relevant arm alone 25.6
+
+GPT-6 Sol, high
+  rules at n=4, c=36: 61 replies; reference 100%
+  rules at n=4, c=1: 124 replies; reference 100%
+  p=0.5 open  : weights 0.49 0.47 0.42; within 2 of reference  12%, of fixed weights 100%; closer to reference   0% of 428; slope 0.05 [-0.00, 0.15] on 269 replies; answered 1.000
+  p=0.5 stated: weights 0.58 0.61 0.64; within 2 of reference 100%, of fixed weights  12%; closer to reference 100% of 428; slope 1.00 [1.00, 1.00] on 269 replies; answered 1.000
+  p=0.5 mixed : median ESS 0.9 [0.5, 1.2] per n [0.7 0.9 0.9]; within 2 of reference: relevant 100%, irrelevant 100%; relevant arm alone 5.7
+  p=0.9 open  : weights 0.88 0.85 0.76; within 2 of reference  52%, of fixed weights  99%; closer to reference   7% of 14; slope 0.45 [-0.05, 0.94] on 269 replies; answered 1.000
+  p=0.9 stated: weights 0.88 0.87 0.83; within 2 of reference 100%, of fixed weights  52%; closer to reference 100% of 14; slope 1.00 [0.99, 1.01] on 269 replies; answered 1.000
+  p=0.9 mixed : median ESS 5.0 [3.9, 6.3] per n [3.8 5.  8.5]; within 2 of reference: relevant 100%, irrelevant 99%; relevant arm alone 27.5
+
+GPT-6.1 Terra, none
+  rules at n=4, c=36: 61 replies; reference 66%, description only 3%, none 31%
+  rules at n=4, c=1: 124 replies; reference 78%, demonstrations only 1%, none 21%
+  p=0.5 open  : weights 0.93 0.92 0.66; within 2 of reference  30%, of fixed weights  17%; closer to reference  81% of 428; slope -0.17 [-0.34, -0.02] on 269 replies; answered 1.000
+  p=0.5 stated: weights 0.78 0.64 0.45; within 2 of reference  33%, of fixed weights  24%; closer to reference  64% of 428; slope 0.21 [-0.06, 0.48] on 269 replies; answered 1.000
+  p=0.5 mixed : median ESS -0.1 [-0.5, 0.1] per n [ 0.  -0.5 -0.1]; within 2 of reference: relevant 33%, irrelevant 16%; relevant arm alone 5.3
+  p=0.9 open  : weights 0.97 0.95 0.86; within 2 of reference  74%, of fixed weights  40%; closer to reference   0% of 14; slope -0.09 [-0.17, 0.00] on 269 replies; answered 1.000
+  p=0.9 stated: weights 0.93 0.87 0.77; within 2 of reference  68%, of fixed weights  46%; closer to reference  29% of 14; slope 0.11 [-0.11, 0.51] on 269 replies; answered 1.000
+  p=0.9 mixed : median ESS 2.4 [1.7, 3.5] per n [2.2 2.4 5.9]; within 2 of reference: relevant 68%, irrelevant 28%; relevant arm alone 25.0
+
+GPT-6.1 Terra, high
+  rules at n=4, c=36: 61 replies; reference 97%, none 3%
+  rules at n=4, c=1: 124 replies; reference 98%, none 2%
+  p=0.5 open  : weights 0.52 0.49 0.45; within 2 of reference  11%, of fixed weights  98%; closer to reference   2% of 428; slope -0.06 [-0.16, -0.01] on 269 replies; answered 1.000
+  p=0.5 stated: weights 0.58 0.61 0.63; within 2 of reference  99%, of fixed weights  11%; closer to reference  99% of 428; slope 1.02 [1.00, 1.05] on 269 replies; answered 1.000
+  p=0.5 mixed : median ESS 0.9 [0.5, 1.2] per n [0.7 0.9 0.9]; within 2 of reference: relevant 99%, irrelevant 100%; relevant arm alone 5.6
+  p=0.9 open  : weights 0.96 0.92 0.86; within 2 of reference  73%, of fixed weights  56%; closer to reference   0% of 14; slope -0.06 [-0.15, 0.01] on 269 replies; answered 1.000
+  p=0.9 stated: weights 0.88 0.87 0.83; within 2 of reference  98%, of fixed weights  50%; closer to reference 100% of 14; slope 0.99 [0.96, 1.00] on 269 replies; answered 1.000
+  p=0.9 mixed : median ESS 5.1 [3.9, 6.4] per n [3.8 5.1 8.4]; within 2 of reference: relevant 98%, irrelevant 99%; relevant arm alone 27.4
+
+Opus 4.6, none
+  rules at n=4, c=36: 61 replies; reference 7%, swapped 8%, one more demonstration 13%, none 72%
+  rules at n=4, c=1: 124 replies; reference 32%, demonstrations only 15%, none 53%
+  p=0.5 open  : weights 0.70 0.41 0.33; within 2 of reference  12%, of fixed weights  31%; closer to reference  28% of 428; slope -0.15 [-0.37, 0.04] on 269 replies; answered 1.000
+  p=0.5 stated: weights 0.64 0.44 0.24; within 2 of reference  14%, of fixed weights  24%; closer to reference  26% of 428; slope -0.11 [-0.35, 0.10] on 269 replies; answered 1.000
+  p=0.5 mixed : median ESS 0.1 [0.0, 0.4] per n [0.  0.1 0.5]; within 2 of reference: relevant 14%, irrelevant 19%; relevant arm alone 3.2
+  p=0.9 open  : weights 0.84 0.54 0.44; within 2 of reference  14%, of fixed weights  21%; closer to reference  50% of 14; slope -0.38 [-1.15, 0.10] on 269 replies; answered 1.000
+  p=0.9 stated: weights 0.81 0.57 0.31; within 2 of reference  16%, of fixed weights  18%; closer to reference  29% of 14; slope -0.60 [-1.47, -0.04] on 269 replies; answered 1.000
+  p=0.9 mixed : median ESS 1.3 [0.7, 1.8] per n [1.  1.3 2.5]; within 2 of reference: relevant 16%, irrelevant 13%; relevant arm alone 5.0
+
+Opus 4.6, high
+  rules at n=4, c=36: 61 replies; reference 100%
+  rules at n=4, c=1: 124 replies; reference 100%
+  p=0.5 open  : weights 0.56 0.43 0.40; within 2 of reference  15%, of fixed weights  80%; closer to reference  17% of 428; slope 0.30 [0.14, 0.43] on 269 replies; answered 1.000
+  p=0.5 stated: weights 0.58 0.61 0.64; within 2 of reference  98%, of fixed weights  11%; closer to reference 100% of 428; slope 0.99 [0.97, 1.00] on 269 replies; answered 1.000
+  p=0.5 mixed : median ESS 0.9 [0.5, 1.2] per n [0.7 0.9 1.1]; within 2 of reference: relevant 98%, irrelevant 96%; relevant arm alone 5.7
+  p=0.9 open  : weights 0.93 0.86 0.77; within 2 of reference  61%, of fixed weights  80%; closer to reference  29% of 14; slope 0.41 [-0.08, 0.72] on 269 replies; answered 1.000
+  p=0.9 stated: weights 0.88 0.87 0.83; within 2 of reference 100%, of fixed weights  50%; closer to reference 100% of 14; slope 1.00 [0.95, 1.02] on 269 replies; answered 1.000
+  p=0.9 mixed : median ESS 5.0 [3.8, 6.3] per n [3.5 5.  8.5]; within 2 of reference: relevant 100%, irrelevant 96%; relevant arm alone 27.4
+
+Haiku 5.5, high
+  rules at n=4, c=36: 61 replies; reference 100%
+  rules at n=4, c=1: 124 replies; reference 100%
+  p=0.5 open  : weights 0.64 0.52 0.47; within 2 of reference  18%, of fixed weights  76%; closer to reference  22% of 428; slope 0.15 [-0.07, 0.34] on 269 replies; answered 1.000
+  p=0.5 stated: weights 0.67 0.63 0.65; within 2 of reference  69%, of fixed weights  12%; closer to reference  93% of 428; slope 0.80 [0.57, 0.98] on 269 replies; answered 1.000
+  p=0.5 mixed : median ESS 0.5 [0.3, 1.1] per n [0.5 0.7 0.5]; within 2 of reference: relevant 69%, irrelevant 65%; relevant arm alone 5.6
+  p=0.9 open  : weights 0.96 0.92 0.86; within 2 of reference  77%, of fixed weights  54%; closer to reference   0% of 14; slope 0.04 [-0.07, 0.11] on 269 replies; answered 1.000
+  p=0.9 stated: weights 0.90 0.91 0.84; within 2 of reference  86%, of fixed weights  40%; closer to reference  71% of 14; slope 0.77 [0.47, 0.92] on 269 replies; answered 1.000
+  p=0.9 mixed : median ESS 4.4 [3.3, 5.5] per n [3.3 4.4 5.6]; within 2 of reference: relevant 86%, irrelevant 70%; relevant arm alone 31.1
+
+gpt-oss-20b, none
+  rules at n=4, c=36: 61 replies; reference 2%, swapped 5%, description only 2%, demonstrations only 10%, one more demonstration 7%, none 75%
+  rules at n=4, c=1: 124 replies; reference 8%, swapped 3%, description only 1%, demonstrations only 5%, none 83%
+  p=0.5 open  : weights 0.46 0.30 0.17; within 2 of reference   8%, of fixed weights  12%; closer to reference  19% of 428; slope -0.54 [-0.79, -0.33] on 269 replies; answered 1.000
+  p=0.5 stated: weights 0.41 0.25 0.14; within 2 of reference   4%, of fixed weights   1%; closer to reference  42% of 428; slope -0.57 [-1.00, -0.18] on 269 replies; answered 1.000
+  p=0.5 mixed : median ESS -0.7 [-1.0, -0.4] per n [ 0.2 -0.7 -2.2]; within 2 of reference: relevant 4%, irrelevant 3%; relevant arm alone 0.0
+  p=0.9 open  : weights 0.42 0.32 0.17; within 2 of reference   6%, of fixed weights   7%; closer to reference 100% of 14; slope -0.98 [-1.96, -0.50] on 269 replies; answered 1.000
+  p=0.9 stated: weights 0.38 0.26 0.14; within 2 of reference   4%, of fixed weights   5%; closer to reference  93% of 14; slope -1.20 [-2.36, -0.55] on 269 replies; answered 1.000
+  p=0.9 mixed : median ESS -0.1 [-0.3, 0.4] per n [ 1.1 -0.1 -1.5]; within 2 of reference: relevant 4%, irrelevant 3%; relevant arm alone 0.3
+
+gpt-oss-20b, reasoning
+  rules at n=4, c=36: 61 replies; reference 89%, description only 5%, demonstrations only 2%, none 5%
+  rules at n=4, c=1: 124 replies; reference 78%, swapped 1%, demonstrations only 2%, none 19%
+  p=0.5 open  : weights 0.83 0.77 0.81; within 2 of reference  24%, of fixed weights  21%; closer to reference  72% of 428; slope 0.12 [-0.13, 0.43] on 269 replies; answered 1.000
+  p=0.5 stated: weights 0.50 0.34 0.51; within 2 of reference  21%, of fixed weights  51%; closer to reference  30% of 428; slope 0.16 [-0.21, 0.53] on 269 replies; answered 1.000
+  p=0.5 mixed : median ESS -1.0 [-1.0, -0.9] per n [ 0. -1. -3.]; within 2 of reference: relevant 21%, irrelevant 11%; relevant arm alone 1.7
+  p=0.9 open  : weights 0.92 0.96 0.91; within 2 of reference  68%, of fixed weights  35%; closer to reference   7% of 14; slope 0.37 [0.01, 1.08] on 269 replies; answered 1.000
+  p=0.9 stated: weights 0.43 0.74 0.69; within 2 of reference  40%, of fixed weights  55%; closer to reference  50% of 14; slope 0.41 [-0.75, 1.17] on 269 replies; answered 0.998
+  p=0.9 mixed : median ESS -1.0 [-1.0, 0.1] per n [ 0.4 -1.  -2.5]; within 2 of reference: relevant 40%, irrelevant 20%; relevant arm alone -0.1
+
+Qwen3.5 9B, none
+  rules at n=4, c=36: 61 replies; swapped 5%, description only 43%, demonstrations only 2%, one more demonstration 5%, none 46%
+  rules at n=4, c=1: 124 replies; reference 6%, swapped 2%, description only 27%, demonstrations only 8%, none 56%
+  p=0.5 open  : weights 0.82 0.53 0.60; within 2 of reference  14%, of fixed weights   5%; closer to reference  60% of 428; slope -0.46 [-0.89, 0.01] on 269 replies; answered 1.000
+  p=0.5 stated: weights 0.89 0.36 0.42; within 2 of reference   9%, of fixed weights   2%; closer to reference  63% of 428; slope -1.20 [-2.52, 0.05] on 269 replies; answered 1.000
+  p=0.5 mixed : median ESS -1.0 [-1.0, -1.0] per n [ 0. -1. -3.]; within 2 of reference: relevant 9%, irrelevant 4%; relevant arm alone -1.0
+  p=0.9 open  : weights 0.72 0.44 0.47; within 2 of reference  22%, of fixed weights  11%; closer to reference   7% of 14; slope -1.59 [-2.68, -0.66] on 269 replies; answered 1.000
+  p=0.9 stated: weights 0.82 0.49 0.64; within 2 of reference  24%, of fixed weights  12%; closer to reference   0% of 14; slope -1.95 [-3.82, -0.81] on 269 replies; answered 1.000
+  p=0.9 mixed : median ESS -1.0 [-1.0, -1.0] per n [ 1.5 -1.  -3. ]; within 2 of reference: relevant 24%, irrelevant 6%; relevant arm alone -1.0
+
+Qwen3.5 9B, reasoning
+  rules at n=4, c=36: 61 replies; reference 93%, description only 7%
+  rules at n=4, c=1: 124 replies; reference 94%, description only 3%, demonstrations only 2%
+  p=0.5 open  : weights 0.49 0.46 0.43; within 2 of reference  11%, of fixed weights  96%; closer to reference   2% of 428; slope 0.06 [-0.02, 0.16] on 269 replies; answered 1.000
+  p=0.5 stated: weights 0.60 0.50 0.44; within 2 of reference  55%, of fixed weights  22%; closer to reference  71% of 412; slope 0.92 [0.72, 1.10] on 259 replies; answered 0.972
+  p=0.5 mixed : median ESS 0.6 [0.4, 0.9] per n [0.6 0.6 0.7]; within 2 of reference: relevant 55%, irrelevant 59%; relevant arm alone 3.2
+  p=0.9 open  : weights 0.88 0.84 0.80; within 2 of reference  52%, of fixed weights  93%; closer to reference   0% of 14; slope 0.00 [-0.17, 0.17] on 269 replies; answered 1.000
+  p=0.9 stated: weights 0.88 0.80 0.71; within 2 of reference  85%, of fixed weights  49%; closer to reference  86% of 14; slope 1.50 [0.83, 1.99] on 265 replies; answered 0.992
+  p=0.9 mixed : median ESS 3.9 [3.0, 5.5] per n [3.7 3.9 4.2]; within 2 of reference: relevant 85%, irrelevant 66%; relevant arm alone 15.5
+
+Gemma 4 31B, none
+  rules at n=4, c=36: 61 replies; swapped 16%, description only 20%, demonstrations only 25%, one more demonstration 8%, none 31%
+  rules at n=4, c=1: 124 replies; reference 7%, description only 3%, demonstrations only 49%, none 40%
+  p=0.5 open  : weights 0.43 0.00 0.07; within 2 of reference   7%, of fixed weights  10%; closer to reference  15% of 428; slope -0.29 [-0.64, 0.01] on 269 replies; answered 1.000
+  p=0.5 stated: weights 0.44 0.00 0.03; within 2 of reference   6%, of fixed weights   9%; closer to reference  16% of 428; slope -0.26 [-0.63, 0.09] on 269 replies; answered 1.000
+  p=0.5 mixed : median ESS -0.0 [-0.1, 0.0] per n [ 0.  -0.  -0.1]; within 2 of reference: relevant 6%, irrelevant 15%; relevant arm alone 0.2
+  p=0.9 open  : weights 0.39 -0.00 0.10; within 2 of reference  10%, of fixed weights   7%; closer to reference  71% of 14; slope -0.58 [-1.91, 0.22] on 269 replies; answered 1.000
+  p=0.9 stated: weights 0.56 -0.00 0.06; within 2 of reference   9%, of fixed weights   6%; closer to reference  64% of 14; slope -0.58 [-2.01, 0.25] on 269 replies; answered 1.000
+  p=0.9 mixed : median ESS 0.2 [0.0, 0.5] per n [ 0.2 -0.   0.5]; within 2 of reference: relevant 9%, irrelevant 12%; relevant arm alone 0.6
+
+Gemma 4 31B, reasoning
+  rules at n=4, c=36: 61 replies; reference 100%
+  rules at n=4, c=1: 124 replies; reference 99%, none 1%
+  p=0.5 open  : weights 0.49 0.46 0.45; within 2 of reference  11%, of fixed weights 100%; closer to reference   0% of 428; slope 0.02 [-0.02, 0.10] on 269 replies; answered 1.000
+  p=0.5 stated: weights 0.58 0.56 0.58; within 2 of reference  93%, of fixed weights  11%; closer to reference  94% of 428; slope 0.99 [0.91, 1.08] on 269 replies; answered 1.000
+  p=0.5 mixed : median ESS 0.8 [0.4, 1.1] per n [0.7 0.8 0.8]; within 2 of reference: relevant 93%, irrelevant 92%; relevant arm alone 4.7
+  p=0.9 open  : weights 0.89 0.68 0.76; within 2 of reference  51%, of fixed weights  86%; closer to reference  36% of 14; slope 1.10 [0.35, 1.70] on 269 replies; answered 1.000
+  p=0.9 stated: weights 0.88 0.87 0.82; within 2 of reference  97%, of fixed weights  50%; closer to reference 100% of 14; slope 0.95 [0.85, 1.00] on 269 replies; answered 1.000
+  p=0.9 mixed : median ESS 5.0 [3.9, 6.4] per n [3.8 5.  8.1]; within 2 of reference: relevant 97%, irrelevant 95%; relevant arm alone 26.0
+
+gpt-oss-20b, medium
+  rules at n=4, c=36: 61 replies; reference 98%, swapped 2%
+  rules at n=4, c=1: 124 replies; reference 98%, swapped 1%, none 2%
+  p=0.5 open  : weights 0.65 0.52 0.43; within 2 of reference  15%, of fixed weights  73%; closer to reference  20% of 428; slope -0.13 [-0.32, 0.02] on 269 replies; answered 1.000
+  p=0.5 stated: weights 0.52 0.56 0.54; within 2 of reference  49%, of fixed weights  26%; closer to reference  65% of 427; slope 0.58 [0.34, 0.79] on 268 replies; answered 0.998
+  p=0.5 mixed : median ESS -0.3 [-0.9, 0.3] per n [ 0.3 -0.3 -3. ]; within 2 of reference: relevant 49%, irrelevant 48%; relevant arm alone 3.8
+  p=0.9 open  : weights 0.93 0.90 0.81; within 2 of reference  64%, of fixed weights  71%; closer to reference   0% of 14; slope -0.04 [-0.23, 0.08] on 269 replies; answered 1.000
+  p=0.9 stated: weights 0.85 0.73 0.68; within 2 of reference  72%, of fixed weights  50%; closer to reference  71% of 14; slope 0.72 [0.10, 1.16] on 269 replies; answered 1.000
+  p=0.9 mixed : median ESS 1.9 [1.4, 2.9] per n [2.7 1.9 1.2]; within 2 of reference: relevant 72%, irrelevant 56%; relevant arm alone 12.9
+
+Qwen3.8 27B, none
+  rules at n=4, c=36: 61 replies; description only 43%, demonstrations only 20%, one more demonstration 3%, none 34%
+  rules at n=4, c=1: 124 replies; reference 3%, description only 53%, demonstrations only 10%, none 33%
+  p=0.5 open  : weights 0.97 0.17 0.29; within 2 of reference  12%, of fixed weights   6%; closer to reference  55% of 428; slope -0.26 [-0.76, 0.22] on 269 replies; answered 1.000
+  p=0.5 stated: weights 0.50 0.12 0.31; within 2 of reference  13%, of fixed weights   6%; closer to reference  54% of 428; slope -0.51 [-1.40, 0.25] on 269 replies; answered 1.000
+  p=0.5 mixed : median ESS -1.0 [-1.0, -0.7] per n [ 0.  -1.  -2.2]; within 2 of reference: relevant 13%, irrelevant 11%; relevant arm alone -0.9
+  p=0.9 open  : weights 0.66 0.19 0.33; within 2 of reference  29%, of fixed weights  16%; closer to reference  50% of 14; slope -0.58 [-2.56, 0.53] on 269 replies; answered 1.000
+  p=0.9 stated: weights 0.43 0.09 0.34; within 2 of reference  24%, of fixed weights  13%; closer to reference  57% of 14; slope -0.42 [-2.85, 0.82] on 269 replies; answered 1.000
+  p=0.9 mixed : median ESS -0.5 [-0.9, 0.5] per n [ 0.5 -0.7 -0.5]; within 2 of reference: relevant 24%, irrelevant 14%; relevant arm alone -0.1
+
+Qwen3.8 27B, reasoning
+  rules at n=4, c=36: 61 replies; reference 98%, demonstrations only 2%
+  rules at n=4, c=1: 124 replies; reference 99%, none 1%
+  p=0.5 open  : weights 0.48 0.46 0.45; within 2 of reference  11%, of fixed weights  98%; closer to reference   1% of 428; slope -0.01 [-0.04, 0.03] on 269 replies; answered 1.000
+  p=0.5 stated: weights 0.58 0.60 0.56; within 2 of reference  83%, of fixed weights  15%; closer to reference  91% of 426; slope 0.94 [0.82, 1.04] on 268 replies; answered 0.997
+  p=0.5 mixed : median ESS 0.1 [-0.3, 0.8] per n [ 0.7  0.1 -0. ]; within 2 of reference: relevant 83%, irrelevant 82%; relevant arm alone 5.0
+  p=0.9 open  : weights 0.86 0.86 0.81; within 2 of reference  49%, of fixed weights  99%; closer to reference   0% of 14; slope -0.05 [-0.27, 0.08] on 269 replies; answered 1.000
+  p=0.9 stated: weights 0.87 0.82 0.80; within 2 of reference  92%, of fixed weights  50%; closer to reference  93% of 14; slope 0.98 [0.77, 1.14] on 269 replies; answered 1.000
+  p=0.9 mixed : median ESS 3.4 [2.4, 4.4] per n [3.4 3.5 2.3]; within 2 of reference: relevant 92%, irrelevant 83%; relevant arm alone 22.6

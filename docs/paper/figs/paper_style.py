@@ -1,12 +1,17 @@
 """The paper's figure style: the Editorial Neutral chart binding (editorial_data_viz.py, vendored from
 the visualization-design skill) at print size, in Inter to match Figure 1.
 
-Color roles, kept the same in every figure:
-  green  a reliable description (relevant with probability 1)
+Colors as the figures use them so far. These are habits that keep the figures consistent, not rules: a figure takes
+whatever colors make it clearest (AGENTS.md, Figures).
+  green  a reliable description (relevant with probability 1) and its prior
   pink   a description that may be irrelevant
-  blue   a single series without either role (a network, a model)
-  ink, dashed  the Bayes-optimal predictor
-Everything else is gray.
+  blue   demonstrations, and an ESS counted in them: Figure 1's bars, and what a trained learner (a network, a
+         language model) attains in Figures 3 to 5
+  gray   the Bayes-optimal predictor (dashed as a line), and everything without a role
+Within one figure, color tells apart the series its legend names and nothing else. A quantity that an axis or a panel
+title already shows (the reliability of a bar, of a panel) does not also get a color, and tick and title text stays
+in ink. Green and pink are hard to tell apart with red-green color blindness (dataviz validator: Delta E 3.6, target
+8), so where the two meet they also differ in something else: a label, a marker, or their order.
 """
 
 import glob

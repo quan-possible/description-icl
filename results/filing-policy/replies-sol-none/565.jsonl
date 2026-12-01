@@ -1,0 +1,11 @@
+{"type":"thread.started","thread_id":"01a1a983-38eb-7741-b0a9-dc038e1fca0a"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`."}}
+{"type":"turn.started"}
+2026-11-05T02:21:52.473151Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-11-05T02:21:53.069142Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-11-05T02:21:53.655206Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+{"type":"error","message":"Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a5586338acf3befe-YYC)"}
+2026-11-05T02:22:01.747098Z ERROR codex_core::tools::router: error=code-mode host is disabled
+2026-11-05T02:22:07.731454Z ERROR codex_core::tools::router: error=code-mode host is disabled
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"1: 0.2\n2: 0.2\n3: 0.2\n4: 0.1"}}
+{"type":"turn.completed","usage":{"input_tokens":29511,"cached_input_tokens":26752,"cache_write_input_tokens":0,"output_tokens":385,"reasoning_output_tokens":0}}
