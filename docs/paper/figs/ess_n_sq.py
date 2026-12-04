@@ -14,12 +14,44 @@ import csv
 import pathlib
 
 import numpy as np
+from scipy.optimize import brentq
 
 import ess_curve_sq as E
 
 here = pathlib.Path(__file__).parent
 R, K_PARTIAL = 0.001, 3  # c = 1 / (R a0) = 100
 NS = (0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 30, 50, 100)
+
+
+def large_n(ns=(100, 400, 1000), p=0.9, draws=500_000, batches=8):
+    """ess_large_n_sq.csv: the unreliable description's ESS far beyond the figure's range (Appendix A, on its way to
+    the limit of Proposition 2(iii)). Simulating prompts as above is too noisy there: at n = 1,000, a tenth of a
+    demonstration is 4e-7 in error. By Part I of the proposition's proof, the error with the description is
+    p R^c(n) + (1 - p) R^c0(n) + V_n, where R^k(n) = E tr (k I + W_n)^-1; V_n is worth about 1e-4 demonstrations
+    here and is left out. R^c - R^c0 is averaged over Wishart draws shared by the two, and the baseline curve R^c0
+    uses the exact moments E tr W^-1 = d / (m - d - 1) and E tr W^-2 = d (m - 1) / ((m - d)(m - d - 1)(m - d - 3))."""
+    d, c0, c = E.D, 1 / E.A0, 1 / (R * E.A0)
+    base = lambda m: d / (m - d - 1) - c0 * d * (m - 1) / ((m - d) * (m - d - 1) * (m - d - 3))
+    rng = np.random.default_rng(0)
+    large = []
+    for n in ns:
+        per = []
+        for _ in range(batches):
+            L = np.zeros((draws, d, d))  # Bartlett: W = L L^T
+            for i in range(d):
+                L[:, i, i] = np.sqrt(rng.chisquare(n - i, draws))
+                L[:, i, :i] = rng.standard_normal((draws, i))
+            ev = np.linalg.eigvalsh(L @ L.transpose(0, 2, 1))
+            target = base(n) + p * ((1 / (ev + c)).sum(1) - (1 / (ev + c0)).sum(1)).mean()
+            per.append(brentq(lambda t: base(n + t) - target, 1, 10 * c))
+        large.append(dict(n=n, ess=round(float(np.mean(per)), 2), se=round(float(np.std(per, ddof=1) / np.sqrt(batches)), 3)))
+    with (here / "ess_large_n_sq.csv").open("w", newline="") as f:
+        out = csv.DictWriter(f, fieldnames=list(large[0]))
+        out.writeheader()
+        out.writerows(large)
+    for x in large:
+        print("unreliable description, far beyond the figure:", x)
+
 
 if __name__ == "__main__":
     runs = [E.regrets(R, seed) for seed in range(E.B)]
@@ -56,16 +88,4 @@ if __name__ == "__main__":
         out.writerows(matched)
     for x in matched:
         print("matched reliable description:", x)
-    # Appendix A quotes the unreliable description's ESS far beyond the figure's range (n = 400 and 1,000, on its way
-    # to the limit of Proposition 2(iii)). The curves are rerun out to 1,150 demonstrations; written to ess_large_n_sq.csv.
-    E.K = 1150
-    runs_l = [E.regrets(R, seed) for seed in range(E.B)]
-    R_demo_l, R_desc_l = np.mean([x[0] for x in runs_l], 0), np.mean([x[1][0.9] for x in runs_l], 0)
-    large = [dict(n=n, ess=round(E.ess(R_demo_l, R_desc_l[n], n), 2),
-                  se=round(float(np.std([E.ess(x[0], x[1][0.9][n], n) for x in runs_l], ddof=1) / np.sqrt(E.B)), 2)) for n in (100, 400, 1000)]
-    with (here / "ess_large_n_sq.csv").open("w", newline="") as f:
-        out = csv.DictWriter(f, fieldnames=list(large[0]))
-        out.writeheader()
-        out.writerows(large)
-    for x in large:
-        print("unreliable description, far beyond the figure:", x)
+    large_n()

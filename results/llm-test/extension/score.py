@@ -31,11 +31,11 @@ RUNS = [  # name, kind, main run, relevant arm, irrelevant arm (c = 36, n = 1, 2
     ("Haiku 5.5, high", "dir", "cloud/haiku-main", "cloud/haiku-fallback", "cloud/haiku-matched", "cloud/haiku-ext")]
 # the open-weight models (open_run.py on Colab): one file of replies a run; without reasoning it also holds the main
 # experiment's prompts, with reasoning the main experiment is the paper's run (open_check.REASON)
-RUNS += [(f"{name}, {'reasoning' if mode == 'reason' else 'none'}", f"open:{m}:{mode}", *[f"extension/open/{m}-{mode}.jsonl"] * 4)
+RUNS += [(f"{name}, {'reasoning' if mode == 'reason' else 'none (Colab)' if m == 'gemma' else 'none'}", f"open:{m}:{mode}", *[f"extension/open/{m}-{mode}.jsonl"] * 4)
          for m, name in (("gptoss", "gpt-oss-20b"), ("qwen", "Qwen3.5 9B"), ("gemma", "Gemma 4 31B")) for mode in ("plain", "reason")]
-# Gemma 4 31B without thinking on the Gemini API (api_run.py --think-level minimal, 30 Nov 2026): the same server as
-# its run with reasoning, where the "none" row above is Colab's
-RUNS += [("Gemma 4 31B, none (Gemini API)", "open:gemma:none-api", *["extension/open/gemma-none-api.jsonl"] * 4)]
+# Gemma 4 31B without reasoning is its run on the Gemini API with thinking off (api_run.py --think-level minimal,
+# 30 Nov to 1 Dec 2026): the server of its run with reasoning. Its Colab run of 20 Nov is "none (Colab)" above.
+RUNS += [("Gemma 4 31B, none", "open:gemma:none-api", *["extension/open/gemma-none-api.jsonl"] * 4)]
 # gpt-oss-20b's "reasoning" row above is the paper's low effort; medium is the effort setup.md fixes for it
 RUNS += [("gpt-oss-20b, medium", "open:gptoss:reason-medium", *["extension/open/gptoss-reason-medium.jsonl"] * 4)]
 # Qwen3.8 27B (q38_job.sh): a 4-bit AWQ copy through vLLM in both modes, every prompt set; with reasoning at medium effort

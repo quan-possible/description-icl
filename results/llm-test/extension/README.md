@@ -1,7 +1,8 @@
 # The cells the main experiment lacks (started 19 Nov 2026)
 
-Bruce approved running "the free part of the ideal plan" (`docs/proposal/language-model-experiments.md`) on the
-three models his subscriptions cover: Claude Haiku 5.5, Claude Opus 4.6 and GPT-6 Sol. Not in the paper yet.
+Started on the three models run through subscriptions, Claude Haiku 5.5, Claude Opus 4.6 and GPT-6 Sol, and later
+extended to all eight models of the paper's Section 5.2. The paper reports these cells in Section 5.2 and Appendix C;
+`extension.csv` holds every run's ESS.
 
 ## What is run
 
@@ -42,6 +43,12 @@ plan (unreliable c = 36: 1.8, 3.8, 5.0, 8.5, 19.7, 20.2 at n = 0, 1, 2, 4, 8, 16
   included; with reasoning gpt-oss-20b reran everything, and Qwen only the new sets (its main experiment is
   `../openrouter/qwen35-think`), as did Gemma (`../openrouter/gemma31-think`; its new sets ran on the Gemini API
   through `api_run.py`). All three files are complete (23 Nov).
+- `open/gemma-none-api.jsonl`: Gemma 4 31B without reasoning on the Gemini API, every set (30 Nov to 1 Dec):
+  `python3 api_run.py gemini gemma-4-31b-it open/gemma-none-api.jsonl main=../haiku/prompts.json ext=prompts.json
+  fallback=../stated-fallback/prompts.json matched=../stated-matched/prompts.json --think-level minimal`. The API
+  allows 30 requests a minute, and a prompt refused seven times is dropped, so rerun the command until the file
+  holds 14,800 replies. This is the run scored as "Gemma 4 31B, none"; `open/gemma-plain.jsonl`, its Colab run, is
+  scored as "Gemma 4 31B, none (Colab)". Both rows are in `extension.csv` and `paired.txt`.
 - `open/gptoss-reason-medium.jsonl`: gpt-oss-20b at medium effort, every set (`gmed_job.sh` on Colab;
   `open_run.py --effort medium --budget 32768`). `open/gptoss-reason.jsonl` is the paper's low effort.
   `open/gptoss-reason-medium-api.jsonl`: 1,814 replies to the same prompts from OpenRouter, a check that the two

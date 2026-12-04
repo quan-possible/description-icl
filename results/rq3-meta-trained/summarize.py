@@ -34,12 +34,14 @@ for stem in ORDER:
     k = min(max(int(float(e["net_ess"])), 0), K - 2)
     se0 = (se0 ** 2 + plain_se[k] ** 2) ** 0.5
     diag = e["p_train"] == e["p_test"]  # on its own distribution the trained predictor is the calibrated one: one number, from targets.csv
-    # implied trust with no demonstrations: the closed form of trust_q.py where computed, else evaluate.py's grid
-    reliance = trust_q.get(stem.split("_ptest")[0]) or next(x["implied_q"] for x in csv.DictReader((here / f"{stem}_trust.csv").open()) if x["n"] == "0")
+    # fitted description weight with no demonstrations: the closed form of trust_q.py, which needs the checkpoint.
+    # Blank where it was not computed (seed 2 at r = 0.1, trained 1 Dec 2026: its checkpoints were not kept);
+    # evaluate.py's grid in *_trust.csv is too coarse to average with it (nothing between 0.95 and 0.99).
+    reliance = trust_q.get(stem.split("_ptest")[0], "")
     rows.append(dict(model=stem, seed=stem.split("_")[3][1:2], r=e["r"], p_train=e["p_train"], p_test=e["p_test"],
                      net_ess=float(e["net_ess"]), net_ess_se=round(se0 / abs(plain[k] - plain[k + 1]), 2),
                      trained_ess=float(targets[(e["r"], e["p_test"])]) if diag else float(e["bayes_ess"]),
-                     reliance=float(reliance),
+                     reliance=float(reliance) if reliance else "",
                      calibrated_ess=float(targets[(e["r"], e["p_test"])]),
                      bayes_ess_prompts=float(e["bayes_ess"]),  # the trained Bayes-optimal ESS on the network's own prompts (paired)
                      gap_desc=round(gap["1"], 3), gap_plain=round(gap["0"], 3)))
@@ -65,7 +67,8 @@ with table.open("w") as f:
         spread = x["net_ess_se"] if len(xs) == 1 else float(sum((e - sum(ess) / len(ess)) ** 2 for e in ess) / (len(ess) - 1)) ** 0.5
         mean = sum(ess) / len(ess)
         net = f"{mean:.2f} $\\pm$ {spread:.2f}" if mean > 0 else "$\\le 0$"
-        trust = sum(z["reliance"] for z in xs) / len(xs)
+        ws = [z["reliance"] for z in xs if z["reliance"] != ""]  # the seeds whose weight was computed
+        trust = sum(ws) / len(ws)
         f.write(f"{r} & {float(pt):g} & {float(ps_):g} & {len(xs)} & {net} & {trained} & {cal} & {trust:.3f} \\\\\n")
     f.write("\\bottomrule\n\\end{tabular}\n")
 print(table.read_text())

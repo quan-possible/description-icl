@@ -4,15 +4,16 @@
 in the paper, the networks come close to the Bayes-optimal ESS at their
 training reliability (specific description, mean ± sd over three seeds:
 14.3 ± 0.5 vs 15.9 at $p = 1$, 9.3 ± 0.2 vs 9.0 at $p = 0.99$, 4.66 ± 0.01 vs
-4.70 at $p = 0.9$; loose, two seeds: within 0.1), and take their trust from
+4.70 at $p = 0.9$; loose, three seeds: within 0.1), and take their trust from
 training. Trained at $p = 0.9$ they keep hedging on reliable prompts
 (9.5 ± 0.4 vs 15.9; implied trust 0.87 to 0.89); trained at $p = 1$ or 0.99
 they trust fully (0.95 to 1.02, the two not distinguishable over seeds). Trained at $p = 1$ they trust fully: on
-$p = 0.9$ prompts that costs nothing with no examples (4.61 vs 4.70) but from
+$p = 0.9$ prompts that costs nothing with no examples (4.58 ± 0.03 vs 4.70) but from
 6 examples on the description makes the error worse than none (4.6 vs 2.3 at
 $n = 8$), as the fully trusting Bayes learner's does. See `summary.csv`,
-`ess_n.csv` and the paper's Table 1 (`summarize.py` writes it to
-`docs/paper/figs/networks_table.tex`). Models trained 2026-10-01 on Colab L4s
+`ess_n.csv` and the paper's Table 5 (`summarize.py` writes its numbers to
+`docs/paper/figs/networks_table.tex`; the paper sets them in
+`docs/paper/tables_polished/networks_table_c.tex`). Models trained 2026-10-01 on Colab L4s
 (`one_model.sh`, 40k steps, prompts with 0 to 20 examples); rescored in
 squared error on 2026-10-19 (Colab L4, about 40 minutes).
 
@@ -24,8 +25,9 @@ before the squared-error rescoring commit.
 
 ## Design
 
-The design, a worked example, and the reasons are in
-[docs/wiki/experiments.md](../../docs/wiki/experiments.md), section 6, which is authoritative.
+The design and its reasons are in the paper's Section 5.1 and Appendix B. This table uses the code's names:
+`r` is the share of the baseline variance a description leaves, so $r = 0.1$ is the paper's $c = 1$ and
+$r = 0.01$ its $c = 10$; "trust" is the paper's fitted description weight $q$.
 
 | Quantity | Value |
 | --- | --- |
@@ -37,7 +39,7 @@ The design, a worked example, and the reasons are in
 | Output | A mean and a log variance for the answer to the question |
 | Loss | Log loss (Genewein et al.) |
 | Training | Adam, learning rate 1e-4, batch 1024; step count set by a pilot |
-| Seeds | 0, 1, 2 for $r = 0.01$; 0, 1 for $r = 0.1$ (seeds 1 and 2 added 2026-10-20, `run_seeds.sh`) |
+| Seeds | 0, 1, 2 for every setting (seeds 1 and 2 at $r = 0.01$ and seed 1 at $r = 0.1$ added 2026-10-20, `run_seeds.sh`; seed 2 at $r = 0.1$ and seeds 1 and 2 at $r = 0.05$ and $0.5$ added 2026-12-01) |
 
 ## Run
 
@@ -46,7 +48,7 @@ uv run python results/rq3-meta-trained/targets.py    # the exact learner's targe
 uv run python results/rq3-meta-trained/train.py --p 1.0 --r 0.05 --seed 0 --steps 40000 --amp
 uv run python results/rq3-meta-trained/evaluate.py tmp/rq3/p1.0_r0.05_d5_s0.pt
 uv run python results/rq3-meta-trained/evaluate.py tmp/rq3/p1.0_r0.05_d5_s0.pt --p-test 0.9
-uv run python results/rq3-meta-trained/summarize.py  # summary.csv and the paper's Table 1
+uv run python results/rq3-meta-trained/summarize.py  # summary.csv and the numbers of the paper's Table 5
 uv run python results/rq3-meta-trained/figure.py     # regret.pdf
 ```
 
@@ -97,7 +99,7 @@ slope of its demonstrations-only curve), and has a reliance column.
 three $r = 0.01$ settings (seed 1 already existed at $p = 0.9$) and seed 1 of
 the three $r = 0.1$ settings, trained on two Colab L4s (`run_seeds.sh`, two
 `one_model.sh` queues per VM, about 3 hours per network), each evaluated at all
-three reliabilities. `summarize.py` now averages Table 1 over seeds (± the
+three reliabilities. `summarize.py` now averages the paper's networks table over seeds (± the
 standard deviation across them) and takes trust from `trust_q.csv`, the closed
 form of `trust_q.py` (the regression coefficient of the network's $n = 0$
 prediction on $m^\top x$), which replaces the grid. Seed 0's trust of 0.95 at

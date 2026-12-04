@@ -21,7 +21,8 @@ RUNS = [
     ("gpt-oss-20b, reasoning", "gpt-oss-20b, reasoning (low)", "rerun, 20 Nov; complete (the paper's effort)", ("0.3", "1.0", "> 60"), None),
     ("GPT-6 Sol, none", "GPT-6 Sol, no reasoning", "rerun without tools, 19 Nov; complete", ("0.9", "1.9", "10"), "0.9"),
     ("Opus 4.6, none", "Opus 4.6, no reasoning", "rerun in one setup, 20 Nov; complete", ("0.9", "2.0", "5.8"), "1.0"),
-    ("Gemma 4 31B, none", "Gemma 4 31B, no reasoning", "rerun, 20 Nov; complete", None, None),
+    ("Gemma 4 31B, none", "Gemma 4 31B, no reasoning", "Gemini API with thinking off, 30 Nov to 1 Dec; complete", None, None),
+    ("Gemma 4 31B, none (Colab)", "Gemma 4 31B, no reasoning (Colab)", "rerun, 20 Nov; complete (replaced by the row above)", None, None),
     ("Qwen3.5 9B, none", "Qwen3.5 9B, no reasoning", "rerun, 20 Nov; complete", None, None),
     ("gpt-oss-20b, none", "gpt-oss-20b, no reasoning", "rerun, 20 Nov; complete", None, None),
 ]

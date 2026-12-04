@@ -1,4 +1,5 @@
-"""wording_table.py: the paper's table of the wording test with reasoning (docs/paper/tables/llm_wording_table.tex).
+"""wording_table.py: the wording test with reasoning, as a table (wording_table.tex, beside this script). The paper
+quotes the standard-error column in its text (Appendix C, "Another Wording of the Same Prior") and has no table.
 
 Design audit of 1 Dec 2026: only "An earlier estimate put its mean at m, with a standard error of tau" states the same
 prior as the original sentence, so only it is scored against the reference (share of replies within 2). "About m, give
@@ -15,7 +16,7 @@ import numpy as np
 import wording_split as W
 from wording_split import T
 
-PAPER = pathlib.Path(__file__).resolve().parents[3] / "docs/paper/tables"
+PAPER = pathlib.Path(__file__).resolve().parent
 RUNS = [("GPT-6 Sol (high)", "replies-gpt-6-sol-high-paraphrase"), ("GPT-6.1 Terra (high)", "replies-gpt-6.1-terra-high-paraphrase"),
         ("Opus 4.6 (high)", "../haiku/replies-opus46-high-paraphrase"), ("Gemma 4 31B", "gemma31-reason-paraphrase.jsonl"),
         ("Haiku 5.5 (high)", "../cloud/haiku-paraphrase")]
@@ -59,5 +60,5 @@ out = ["\\begin{tabular}{@{}lccccc@{}}", "\\toprule",
        "\\cmidrule(lr){3-4} \\cmidrule(lr){5-6}",
        "& within $2$ & $c=1$ & $c=4$ & $c=1$ & $c=4$ \\\\", "\\midrule", *rows,
        "\\bottomrule", "\\end{tabular}"]
-(PAPER / "llm_wording_table.tex").write_text("% Written by results/llm-test/sol-check/wording_table.py.\n" + "\n".join(out) + "\n")
+(PAPER / "wording_table.tex").write_text("% Written by results/llm-test/sol-check/wording_table.py.\n" + "\n".join(out) + "\n")
 print("\n".join(out))

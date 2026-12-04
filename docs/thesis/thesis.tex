@@ -14,8 +14,6 @@
 \usepackage{tikz}
 \usepackage{adjustbox}
 \usepackage{rotating}
-\usepackage{longtable}
-\usepackage{capt-of}
 % The class defines no thebibliography; natbib only renews it, so declare a placeholder first.
 \newenvironment{thebibliography}[1]{}{}
 \providecommand\newblock{}
@@ -37,8 +35,8 @@
 \renewcommand\onehalfspacing{\linespread{1.25}\selectfont}
 \renewcommand\truedoublespacing{\linespread{1.667}\selectfont}
 
-% The paper's current figures come first, so the thesis shows the same figures as the paper; figs_recovered holds the one it lacks (llm_curves).
-\graphicspath{{../paper/figs/}{../paper/figs_recovered/}{../../results/llm-test/}}
+% The thesis reads each figure from the file the paper reads.
+\graphicspath{{../paper/figs/}{../../results/llm-test/}}
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[chapter]
@@ -53,19 +51,15 @@
 \newcommand{\R}{\mathbb{R}}
 % Result tables were sized for the ICML page; shrink one only if it is wider than the text.
 \newcommand{\fittable}[1]{\adjustbox{max width=\textwidth}{\input{#1}}}
-% A result table too long for one page: typeset its tabular as a longtable, which breaks across pages.
-% longtable steps the table counter itself, so undo that; the caption comes from \captionof.
-\newcommand{\longinput}[1]{{\def\theHtable{longtable.\arabic{table}}\let\tabular\longtable\let\endtabular\endlongtable\input{#1}}\addtocounter{table}{-1}}
 % Table bodies are single-spaced; the text around them keeps one-and-a-half spacing.
 \AtBeginEnvironment{tabular}{\linespread{1}\selectfont}
-\AtBeginEnvironment{longtable}{\linespread{1}\selectfont}
 % Marks a fact only the author can supply; remove every one before submission.
 \newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
 
 % Bibliography: one unnumbered chapter, listed in the table of contents (GPS item 12).
 \renewcommand{\bibsection}{\chapter*{\bibname}\addcontentsline{toc}{chapter}{\bibname}}
 
-\title{How Many Demonstrations Is a Task Description Worth? Specificity and Reliability in In-Context Learning}
+\title{Is a Description Worth a Thousand Demonstrations? Specificity and Reliability of Task Descriptions in In-Context Learning}
 \author{Trung Quan Nguyen}
 \degree{Master of Science}
 \specialization{Statistics}
@@ -107,6 +101,7 @@
 
 \appendix
 \onehalfspacing
-\input{chapters/a-llm-tables}
+\input{chapters/a-run-records}
+
 
 \end{document}

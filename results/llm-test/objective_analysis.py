@@ -22,7 +22,7 @@ import analyze as A
 import llm_test as T
 
 here = pathlib.Path(__file__).parent
-DIG = here / "../../tmp/digits_unpack"
+DIG = here  # the objective runs and the Gemma models' digit-readout main runs sit beside this script
 # model: (objective run, [(readout of the main run, main run)]); the first main run is the comparison
 MODELS = {
     "gpt-oss-20b": ("objective_gptoss20", [("distribution", here / "full_gptoss20.npz")]),

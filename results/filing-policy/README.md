@@ -37,7 +37,33 @@ unreliable note is right matches how often it is (0.82 against 0.82 where it exc
 **Property check** (with the pilot): GPT-6 Sol without reasoning reads each message's six properties correctly in
 97–100% of 96 messages, so the wordings are unambiguous.
 
-## Results (200 tasks, 3,800 prompts per setting, run 4 November 2026; `report.txt`)
+## The runs the paper reports (as of 1 December 2026; `paper_table.py`)
+
+Appendix C.8's two tables and the numbers in its text come from `python3 paper_table.py`, which scores these runs
+with `report.py`'s functions and writes `docs/paper/tables/llm_sort_table.tex` and `llm_sort_loss_table.tex`:
+
+| Run | Replies | When |
+| --- | --- | --- |
+| GPT-6 Sol, high effort, no tools | `replies-sol-high-notools/` | 20 Nov |
+| GPT-6.1 Terra, high effort | `replies-terra-high-notools/` | 30 Nov |
+| Opus 4.6, high effort | `replies-opus46-high/` | 30 Nov to 1 Dec |
+| Gemma 4 31B, reasoning (Gemini API) | `gemma31-reason.jsonl` | 30 Nov (29 replies) to 1 Dec |
+| Haiku 5.5, high effort | `replies-haiku-high/` | 30 Nov |
+| GPT-6 Sol, no reasoning, no tools | `replies-sol-none-notools/` | 20 Nov |
+| GPT-6.1 Terra, no reasoning | `replies-terra-none-notools/` | 30 Nov |
+
+With reasoning, all five are within 0.5 of the oracle's ESS in every cell, and 93 to 99% of their replies give the
+oracle's four probabilities to 0.01. Not reported as runs: `replies-opus46-none/` and `gemma31-none.jsonl` (2,074
+replies, stopped), where the model wrote out its working in every reply with reasoning switched off; and the
+4 November runs below (Haiku at medium effort, Sol with the code tool), which the runs above replace.
+
+**Simulated checks (`simulate.py N SEED`, output of the 60,000-task run in `simulate.txt`).** On 60,000 simulated
+tasks (seed 0) the oracle's ESS is 9.6 and 13.2 for the specific note at n = 2 and 4 and 2.5 and 2.9 for the
+unreliable note (the paper's table caption), the grid moves it by at most 0.4 from its value on every n, and where
+the oracle's posterior that the unreliable note is relevant exceeds 0.7 it averages 0.80 and the note is relevant
+in 80% of cases. A draw of 3,000 or 6,000 tasks moves the n = 4 values by about 0.5.
+
+## Results of the first runs (200 tasks, 3,800 prompts per setting, run 4 November 2026; `report.txt`)
 
 Every reply is in. 14 Sol low-effort replies and 1 Haiku reply lack a probability, and no Sol reply called a tool. The
 monotone reading gives the same ESS as Definition 1 in every cell.
@@ -81,6 +107,9 @@ reasoning 45% and 45%.
 - The pilot's 2.4 for Sol without reasoning came from a no-note curve partly computed in Python.
 
 ## The pilot (24 tasks; `archive/pilot/`)
+
+The folder `archive/pilot/replies-luna-none/` is kept out of the public repository: in five of its replies the model
+ran shell commands that read files outside the task.
 
 The pilot found the pattern the full run tests: with reasoning, Sol and Haiku used the specific note almost as the
 oracle does; without reasoning, Sol barely used it; and with the fallback stated, the reasoning models updated the

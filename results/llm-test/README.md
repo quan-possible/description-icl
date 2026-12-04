@@ -1,4 +1,10 @@
-# The language-model test (paper Section 7 and Appendix C)
+# The language-model test (paper Section 5.2 and Appendix C)
+
+This file describes the first run, on 2,000 tasks with open-weight models. The paper reports its median ESS and
+two checks (baseline-curve estimators, stating the loss) in Appendix C.9; the rest of what this file describes is
+kept here as a record and is not in the paper. The eight models that Section 5.2 compares, on the first 200 of these tasks with and without
+reasoning, are scored in [extension/](extension/README.md); the message-sorting experiment is in
+[../filing-policy/](../filing-policy/README.md).
 
 **What it asks.** Told everything the Bayes-optimal predictor knows, in words, how many demonstrations
 is a description of stated specificity and stated reliability worth to a pretrained language model,
@@ -63,27 +69,28 @@ python3 llm_test.py          # example prompts and a self-check of the ideal lea
 python3 llm_test.py score openai/gpt-oss-20b full_gptoss20.npz --tasks 2000
 python3 llm_test.py score Qwen/Qwen3.5-9B written_qwen9.npz --tasks 2000 --written
 python3 llm_test.py score Qwen/Qwen3.5-9B written_qwen9_p1.npz --tasks 2000 --written --paraphrase 1 --ablation
-# locally (control.py first: analyze.py's Figure 4b reads control_contrast.csv):
+# locally (control.py first: analyze.py's figure reads control_contrast.csv):
 python3 control.py control_gptoss20.npz control_phi4.npz control_olmo32.npz control_written_gptoss20.npz \
-    control_written_qwen9.npz control_written_gemma12.npz control_written_gemma31.npz   # Table 7, the specificity control
+    control_written_qwen9.npz control_written_gemma12.npz control_written_gemma31.npz   # the specificity control
 python3 analyze.py full_gptoss20.npz full_phi4.npz full_olmo32.npz full_minicpm2.npz full_olmo7.npz full_olmo13.npz \
     written_gptoss20.npz written_phi4.npz written_qwen9.npz written_gemma12.npz written_gemma31.npz written_olmo32.npz written_*_p[0-3].npz
 python3 analyze.py replot     # tables and figure from the cached results
-python3 reasoning.py         # Table 8: gpt-oss-20b (reason_gptoss20_4096.npz) and Haiku 5.5 (haiku/) reasoning
+python3 reasoning.py         # the reasoning table: gpt-oss-20b (reason_gptoss20_4096.npz) and Haiku 5.5 (haiku/) reasoning
 python3 curves.py            # the error-curve figure and the sensitivity table (readings of the curve)
-python3 mixture_ess.py full_gptoss20.npz full_phi4.npz full_olmo32.npz written_qwen9.npz written_gemma12.npz written_gemma31.npz   # Table 3: ESS under actual unreliability
+python3 mixture_ess.py full_gptoss20.npz full_phi4.npz full_olmo32.npz written_qwen9.npz written_gemma12.npz written_gemma31.npz   # ESS under actual unreliability
 ```
 
-`analyze.py` writes `summary.csv`, `medians.csv`, `llm_table.tex` (Table 2, all compliant models),
+`analyze.py` writes `summary.csv`, `medians.csv`, `llm_table.tex` (all compliant models),
 `llm_table_worth.tex` and `llm_table_full.tex` (every n, the distribution-readout models),
-`llm_table_paraphrase.tex` (the wording ablation) and `llm_test.pdf` (Figure 4, the three distribution-readout
-models). The paper inputs these from `docs/paper` via `../../results/llm-test/`.
+`llm_table_paraphrase.tex` (the wording ablation) and `llm_test.pdf` (the three distribution-readout
+models). The paper uses `llm_table.tex` (without its irrelevant-description and stated-reliability columns) and
+`llm_table_sensitivity.tex`, copied to `docs/paper/tables/`.
 
 ## Files
 
 - `llm_test.py`: tasks, prompts, paraphrases, the Bayes-optimal predictor, scoring (distribution / written / reasoning), read-out.
 - `analyze.py`: summary, tables, figure. `control.py`: the specificity control. `reasoning.py`: the reasoning table. `curves.py`: `llm_curves.pdf` and `llm_table_sensitivity.tex`. `mixture_ess.py`: `llm_table_mixture.tex`, the relevant and irrelevant conditions combined with weights p and 1 - p (per task) before the ESS is read, told and not told, against the trusting and the hedging Bayes-optimal predictor.
-- `full_*.npz`: distribution readout (64 numbers shown); `written_*.npz`: written readout; `written_*_p[0-3].npz`: wording ablation; `control_*.npz`: the specificity control; `reason_gptoss20_4096.npz`; `haiku/`: the Haiku 5.5 replies.
+- `full_*.npz`: distribution readout (64 numbers shown); `written_*.npz`: written readout; `written_*_p[0-3].npz`: wording ablation; `control_*.npz`: the specificity control; `objective_*.npz`: the runs with the loss stated, and `digits_gemma*.npz`: the two Gemma models' digit-readout runs they are compared with (`objective_analysis.py`); `reason_gptoss20_4096.npz`; `haiku/`: the Haiku 5.5 replies.
 - `run_all.sh`, `run_written.sh`, `run_reason.sh`, `run_control.sh`, `run_olmo32.sh`: the Colab jobs.
 - `agent-check/`: the frontier-model check.
 - `tmp/`: job logs and the pre-merge analysis script.

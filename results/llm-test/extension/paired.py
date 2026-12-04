@@ -17,7 +17,7 @@ from score import T, G, PREL, NS_REL, NS_MIX
 
 REPORTED = ["GPT-6 Sol, high", "GPT-6.1 Terra, high", "Opus 4.6, high", "Gemma 4 31B, reasoning", "Qwen3.8 27B, reasoning",
             "Qwen3.5 9B, reasoning", "gpt-oss-20b, medium", "Haiku 5.5, high", "GPT-6 Sol, none", "GPT-6.1 Terra, none",
-            "Opus 4.6, none", "Gemma 4 31B, none", "Gemma 4 31B, none (Gemini API)", "Qwen3.8 27B, none", "Qwen3.5 9B, none",
+            "Opus 4.6, none", "Gemma 4 31B, none", "Gemma 4 31B, none (Colab)", "Qwen3.8 27B, none", "Qwen3.5 9B, none",
             "gpt-oss-20b, none"]
 boots = np.random.default_rng(0).integers(0, 200, (500, 200))
 ref, _ = S.reference()

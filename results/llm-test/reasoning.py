@@ -40,7 +40,11 @@ RUNS = [("gpt-oss-20b, medium", "npz", here / "reason_gptoss20_medium.npz"),  # 
         ("Qwen3.8 27B, medium", "npz", here / "reason_qwen38_medium.npz"),  # extension/open/qwen38-reason.jsonl
         ("Qwen3.8 27B, none", "npz", here / "reason_qwen38_none.npz"),  # extension/open/qwen38-plain.jsonl
         ("Qwen3.5 9B, reasoning", "openrouter", here / "openrouter/qwen35-think"),
+        # without reasoning: the reruns of every prompt on the first 200 tasks (extension/open_run.py), not the 2,000-task arrays
+        ("Qwen3.5 9B, none", "open:qwen:plain", here / "extension/open/qwen-plain.jsonl"),
+        ("gpt-oss-20b, none", "open:gptoss:plain", here / "extension/open/gptoss-plain.jsonl"),
         ("Gemma 4 31B, reasoning", "openrouter", here / "openrouter/gemma31-think"),  # Gemini API, openrouter/gemini.py
+        ("Gemma 4 31B, none", "jsonl", here / "extension/open/gemma-none-api.jsonl"),  # Gemini API, thinking off (extension/api_run.py)
         ("Olmo 3 7B Think", "olmo", here / "sol-check/olmo3-think-full.json")]
 
 
@@ -53,6 +57,25 @@ def load(kind, path):
         pred[: len(d["pred"])], tokens[: len(d["pred"])] = d["pred"], d["tokens"]  # runs before the n = 40, 48 cells lack them
         return pred, tokens
     prompts = json.load(open(here / "haiku/prompts.json"))
+    if kind.startswith("open:"):  # an extension/open_run.py file, read as extension/score.py reads it (gpt-oss-20b: the first-token mean)
+        import sys
+        sys.path.insert(0, str(here / "extension"))
+        import open_check as C
+        _, model, mode = kind.split(":")
+        for key, r in C.load(path).items():
+            name, _, j = key.partition(":")
+            if name == "main":
+                q = prompts[int(j)]
+                pred[q["cell"], q["task"]], tokens[q["cell"], q["task"]] = C.value(model, mode, r), r["tokens"]
+        return pred, tokens
+    if kind == "jsonl":  # an extension/api_run.py file: the main experiment's prompts have ids "main:<prompt index>"
+        for line in open(path):
+            r = json.loads(line)
+            name, _, j = r["id"].partition(":")
+            if name == "main" and r.get("finish") != "error":
+                q = prompts[int(j)]
+                pred[q["cell"], q["task"]], tokens[q["cell"], q["task"]] = T.read_number(r["answer"]), r["tokens"]
+        return pred, tokens
     if kind == "olmo":  # {prompt index: [answer, tokens]} from sol-check/olmo_control.py
         for j, (ans, tok) in json.load(open(path)).items():
             q = prompts[int(j)]
@@ -160,8 +183,8 @@ def table(rows):
     stated with sd 30): the ESS from the run's own no-description curve and, in parentheses, off the Bayes-optimal
     curve (median over n = 1, 2, 4); first row, the Bayes-optimal values."""
     order = ["GPT-6 Sol, none", "GPT-6 Sol, high", "GPT-6.1 Terra, none", "GPT-6.1 Terra, high", "Opus 4.6, no thinking", "Opus 4.6, high",
-             "Gemma 4 31B, reasoning", "Qwen3.8 27B, none", "Qwen3.8 27B, medium",
-             "Qwen3.5 9B, reasoning", "gpt-oss-20b, medium", "Haiku 5.5, high", "Olmo 3 7B Think",
+             "Gemma 4 31B, none", "Gemma 4 31B, reasoning", "Qwen3.8 27B, none", "Qwen3.8 27B, medium",
+             "Qwen3.5 9B, none", "Qwen3.5 9B, reasoning", "gpt-oss-20b, none", "gpt-oss-20b, medium", "Haiku 5.5, high", "Olmo 3 7B Think",
              "GPT-6 Sol, low", "gpt-oss-20b, low", "Haiku 5.5, medium", "Haiku 5.5, low"]  # last four: lower efforts
     have = {r["run"] for r in rows}
     runs = [r for r in order if r in have]
@@ -171,10 +194,11 @@ def table(rows):
     shown = {"GPT-6 Sol, high": "GPT-6 Sol, with reasoning (high)", "gpt-oss-20b, medium": "gpt-oss-20b, with reasoning (medium)",
              "Haiku 5.5, high": "Haiku 5.5, with reasoning (high)",
              "GPT-6.1 Terra, none": "GPT-6.1 Terra, without reasoning", "GPT-6.1 Terra, high": "GPT-6.1 Terra, with reasoning (high)",
-             "Qwen3.8 27B, none": "Qwen3.8 27B, without reasoning", "Qwen3.8 27B, medium": "Qwen3.8 27B, with reasoning (medium)",
+             "Qwen3.8 27B, none": "Qwen3.8 27B, without reasoning", "Qwen3.5 9B, none": "Qwen3.5 9B, without reasoning",
+             "gpt-oss-20b, none": "gpt-oss-20b, without reasoning", "Qwen3.8 27B, medium": "Qwen3.8 27B, with reasoning (medium)",
              "GPT-6 Sol, none": "GPT-6 Sol, without reasoning", "GPT-6 Sol, low": "GPT-6 Sol, with reasoning (low)",
              "Opus 4.6, no thinking": "Opus 4.6, without reasoning", "Opus 4.6, high": "Opus 4.6, with reasoning (high)",
-             "Gemma 4 31B, reasoning": "Gemma 4 31B, with reasoning", "Qwen3.5 9B, reasoning": "Qwen3.5 9B, with reasoning",
+             "Gemma 4 31B, none": "Gemma 4 31B, without reasoning", "Gemma 4 31B, reasoning": "Gemma 4 31B, with reasoning", "Qwen3.5 9B, reasoning": "Qwen3.5 9B, with reasoning",
              "gpt-oss-20b, low": "gpt-oss-20b, with reasoning (low)", "Haiku 5.5, medium": "Haiku 5.5, with reasoning (medium)",
              "Haiku 5.5, low": "Haiku 5.5, with reasoning (low)", "Olmo 3 7B Think": "Olmo 3 7B Think, with reasoning"}
     get = lambda run, cond: next(r for r in rows if r["run"] == run and r["condition"] == cond)

@@ -4,8 +4,7 @@
         && python3 extension/paper_tables.py
 
   tables_polished/reason_table.tex  median ESS by condition: ../reason_table.tex (reasoning.py) in the paper's
-                                    layout, with the three open-weight rows without reasoning kept from the file
-                                    as it stands (they come from the 2,000-task arrays, figure_data.py)
+                                    layout
   tables/error_table.tex            ../error_table.tex, copied
   tables/llm_count_table.tex        ESS at each demonstration count, reliable descriptions (c = 4, 36; 0, 1, 2, 4), with
                                     the 95% interval under each value of the reference and the four main models
@@ -21,9 +20,9 @@ new = {}
 for line in open(P / "reason_table.tex"):
     if "&" in line and not line.startswith("Run"):
         label, *cells = [c.strip() for c in line.rstrip("\\\n ").split("&")]
+        cells = cells[:3] + cells[6:]  # the paper leaves out the irrelevant description without a warning and the two columns of the warning with no alternative
         new[label] = label + " & " + " & ".join(num(c) for c in cells) + " \\\\"
 old = (PAPER / "tables_polished/reason_table.tex").read_text().splitlines()
-keep = {l.split(" & ")[0]: l for l in old if re.match(r"(Gemma 4 31B|Qwen3.5 9B|gpt-oss-20b), without reasoning", l)}
 head, foot = old[: next(i for i, l in enumerate(old) if l.startswith("Reference"))], ["\\bottomrule", "\\end{tabular}}", "\\endgroup"]
 ORDER = ["Reference", "GPT-6 Sol, without reasoning", "GPT-6 Sol, with reasoning (high)",
          "GPT-6.1 Terra, without reasoning", "GPT-6.1 Terra, with reasoning (high)", "Opus 4.6, without reasoning",
@@ -32,9 +31,9 @@ ORDER = ["Reference", "GPT-6 Sol, without reasoning", "GPT-6 Sol, with reasoning
          "gpt-oss-20b, with reasoning (medium)", "Haiku 5.5, with reasoning (high)", "Olmo 3 7B Think, with reasoning", None,
          "GPT-6 Sol, with reasoning (low)", "gpt-oss-20b, with reasoning (low)", "Haiku 5.5, with reasoning (medium)",
          "Haiku 5.5, with reasoning (low)"]
-body = ["\\midrule" if r is None else (new.get(r) or keep[r]) for r in ORDER]
-(PAPER / "tables_polished/reason_table.tex").write_text("\n".join(["% Values from results/llm-test/reason_table.tex (reasoning.py) and, for the open-weight rows without reasoning,"
-                                                                    "% figure_data.py; laid out by results/llm-test/extension/paper_tables.py."] + head[1:] + body + foot) + "\n")
+body = ["\\midrule" if r is None else new[r] for r in ORDER]
+(PAPER / "tables_polished/reason_table.tex").write_text("\n".join(["% Values from results/llm-test/reason_table.tex (reasoning.py);"
+                                                                    "% laid out by results/llm-test/extension/paper_tables.py."] + head[1:] + body + foot) + "\n")
 shutil.copy(P / "error_table.tex", PAPER / "tables/error_table.tex")
 
 # --- ESS at each demonstration count, from extension.csv

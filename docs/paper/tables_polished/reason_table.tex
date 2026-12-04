@@ -1,38 +1,36 @@
-% Values from results/llm-test/reason_table.tex (reasoning.py) and, for the open-weight rows without reasoning,% figure_data.py; laid out by results/llm-test/extension/paper_tables.py.
+% Values from results/llm-test/reason_table.tex (reasoning.py);% laid out by results/llm-test/extension/paper_tables.py.
 \begingroup
 \fontsize{9}{11}\selectfont
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.08}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lrrrrrrr@{}}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-& & & & & \multicolumn{2}{c}{Stated reliability} & \\
-\cmidrule(lr){6-7}
-Run & $c=1$ & $c=4$ & $c=36$ & Irrelevant
-& $p=0.9$ & $p=0.5$ & \shortstack{Stated $c=4$\\Generated $c=36$} \\
+Run & $c=1$ & $c=4$ & $c=36$
+& \shortstack{Prompt gives $c=4$\\generated at $c=36$} \\
 \midrule
-Reference & $1.0$ & $3.5$ & $34.6$ & $\le-1.0$ & $27.5$ & $5.7$ & $13.7$ \\
-GPT-6 Sol, without reasoning & $0.8$ & $1.8$ & $3.0$ & $\le-1.0$ & $4.1$ & $1.2$ & $2.3$ \\
-GPT-6 Sol, with reasoning (high) & $1.0$ & $3.5$ & $35$ & $\le-1.0$ & $28$ & $4.4$ & $13$ \\
-GPT-6.1 Terra, without reasoning & $0.9$ & $3.2$ & $37\ (35)$ & $\le-1.0$ & $36\ (34)$ & $23\ (22)$ & $10\ (9.9)$ \\
-GPT-6.1 Terra, with reasoning (high) & $1.0$ & $3.5$ & $35$ & $\le-1.0$ & $33$ & $4.6$ & $13$ \\
-Opus 4.6, without reasoning & $0.8$ & $2.3$ & $9.6\ (9.3)$ & $\le-1.0$ & $6.6\ (6.4)$ & $3.4$ & $3.5$ \\
-Opus 4.6, with reasoning (high) & $1.0$ & $3.5$ & $35$ & $\le-1.0$ & $29$ & $3.8$ & $13$ \\
-Gemma 4 31B, without reasoning & $0.0\ (-0.2)$ & $0.5\ (0.2)$ & $2.0\ (1.6)$ & $\le-0.3$ & $1.0\ (0.7)$ & $0.8\ (0.4)$ & $1.0\ (0.6)$ \\
-Gemma 4 31B, with reasoning & $1.0$ & $3.5$ & $35$ & $\le-1.0$ & $21$ & $4.0$ & $14$ \\
-Qwen3.8 27B, without reasoning & $-0.4$ & $1.1\ (0.5)$ & $3.5\ (2.1)$ & $\le-1.0$ & $2.6\ (1.3)$ & $2.0\ (0.8)$ & $5.8\ (3.1)$ \\
-Qwen3.8 27B, with reasoning (medium) & $1.0$ & $3.4$ & $36\ (35)$ & $\le-1.0$ & $27$ & $4.1$ & $14$ \\
-Qwen3.5 9B, without reasoning & $-0.2\ (-0.8)$ & $2.7\ (0.4)$ & $5.5\ (1.1)$ & $\le-1.0$ & $1.6\ (-0.7)$ & $2.3\ (-0.6)$ & $4.1\ (1.1)$ \\
-Qwen3.5 9B, with reasoning & $0.9$ & $3.5$ & $>60\ (34)$ & $\le-1.0$ & $29\ (27)$ & $3.9$ & $15\ (14)$ \\
-gpt-oss-20b, without reasoning & $0.5\ (0.3)$ & $1.8\ (1.3)$ & $2.7\ (1.7)$ & $\le-0.5$ & $1.8\ (1.5)$ & $1.7\ (1.5)$ & $2.5\ (1.6)$ \\
-gpt-oss-20b, with reasoning (medium) & $1.0$ & $3.5$ & $35\ (31)$ & $\le-1.0$ & $35\ (31)$ & $4.6$ & $14$ \\
-Haiku 5.5, with reasoning (high) & $1.0$ & $3.5$ & $36\ (34)$ & $\le-1.0$ & $34\ (33)$ & $4.3$ & $14$ \\
-Olmo 3 7B Think, with reasoning & $-0.5$ & $0.0$ & $6.2\ (6.0)$ & $\le-1.0$ & $5.9\ (5.6)$ & $5.5\ (5.3)$ & $15\ (13)$ \\
+Reference & $1.0$ & $3.5$ & $34.6$ & $13.7$ \\
+GPT-6 Sol, without reasoning & $0.8$ & $1.8$ & $3.0$ & $2.3$ \\
+GPT-6 Sol, with reasoning (high) & $1.0$ & $3.5$ & $35$ & $13$ \\
+GPT-6.1 Terra, without reasoning & $0.9$ & $3.2$ & $37\ (35)$ & $10\ (9.9)$ \\
+GPT-6.1 Terra, with reasoning (high) & $1.0$ & $3.5$ & $35$ & $13$ \\
+Opus 4.6, without reasoning & $0.8$ & $2.3$ & $9.6\ (9.3)$ & $3.5$ \\
+Opus 4.6, with reasoning (high) & $1.0$ & $3.5$ & $35$ & $13$ \\
+Gemma 4 31B, without reasoning & $0.1\ (-0.1)$ & $1.0\ (0.6)$ & $2.8\ (2.3)$ & $1.7\ (1.3)$ \\
+Gemma 4 31B, with reasoning & $1.0$ & $3.5$ & $35$ & $14$ \\
+Qwen3.8 27B, without reasoning & $-0.4$ & $1.1\ (0.5)$ & $3.5\ (2.1)$ & $5.8\ (3.1)$ \\
+Qwen3.8 27B, with reasoning (medium) & $1.0$ & $3.4$ & $36\ (35)$ & $14$ \\
+Qwen3.5 9B, without reasoning & $-0.2\ (-0.8)$ & $2.5\ (0.4)$ & $6.3\ (1.3)$ & $4.2\ (1.2)$ \\
+Qwen3.5 9B, with reasoning & $0.9$ & $3.5$ & $>60\ (34)$ & $15\ (14)$ \\
+gpt-oss-20b, without reasoning & $0.6\ (0.4)$ & $1.8\ (1.2)$ & $2.5\ (1.7)$ & $2.4\ (1.6)$ \\
+gpt-oss-20b, with reasoning (medium) & $1.0$ & $3.5$ & $35\ (31)$ & $14$ \\
+Haiku 5.5, with reasoning (high) & $1.0$ & $3.5$ & $36\ (34)$ & $14$ \\
+Olmo 3 7B Think, with reasoning & $-0.5$ & $0.0$ & $6.2\ (6.0)$ & $15\ (13)$ \\
 \midrule
-GPT-6 Sol, with reasoning (low) & $0.9$ & $3.4$ & $34$ & $\le-1.0$ & $29$ & $4.3$ & $11$ \\
-gpt-oss-20b, with reasoning (low) & $0.3$ & $1.0$ & $>60\ (24)$ & $\le-1.0$ & $1.3\ (1.2)$ & $8.8$ & $8.6\ (8.4)$ \\
-Haiku 5.5, with reasoning (medium) & $1.1$ & $3.3\ (3.5)$ & $28$ & $\le-1.0$ & $33$ & $3.8\ (3.9)$ & $8.5\ (8.8)$ \\
-Haiku 5.5, with reasoning (low) & $0.8\ (0.7)$ & $3.2\ (3.3)$ & $24$ & $\le-1.0$ & $27\ (26)$ & $5.5\ (5.6)$ & $8.6\ (8.4)$ \\
+GPT-6 Sol, with reasoning (low) & $0.9$ & $3.4$ & $34$ & $11$ \\
+gpt-oss-20b, with reasoning (low) & $0.3$ & $1.0$ & $>60\ (24)$ & $8.6\ (8.4)$ \\
+Haiku 5.5, with reasoning (medium) & $1.1$ & $3.3\ (3.5)$ & $28$ & $8.5\ (8.8)$ \\
+Haiku 5.5, with reasoning (low) & $0.8\ (0.7)$ & $3.2\ (3.3)$ & $24$ & $8.6\ (8.4)$ \\
 \bottomrule
 \end{tabular}}
 \endgroup

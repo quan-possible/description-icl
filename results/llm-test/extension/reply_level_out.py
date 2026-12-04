@@ -1,10 +1,11 @@
 """reply_level_out.py: the paper's tables and the thesis's scatterplot from reply_level.py, for the runs the paper
 reports (each model at its reported effort, GPT-6 Sol and GPT-6.1 Terra without tools).
 
-Writes docs/paper/tables/llm_hedge_table.tex (fitted weights, alternative left open), llm_fallback_table.tex (fitted
-weights, alternative stated), llm_replylevel_table.tex (individual replies at a stated 50%), llm_matched_table.tex
-(the mixed design's median ESS; rows already in ../stated-matched/matched.csv keep that file's values), and
-../stated-fallback/trust_scatter_reported.{pdf,svg}.
+Writes docs/paper/tables/llm_fallback_table.tex (fitted weights in the mixed-reliability design),
+llm_replylevel_table.tex (individual replies at p = 0.5), llm_matched_table.tex (the mixed design's median ESS; rows
+already in ../stated-matched/matched.csv keep that file's values), and
+../stated-fallback/trust_scatter_reported.{pdf,svg}. The warning that leaves the alternative open has no table in the
+paper since 3 Dec; its shares and slopes are printed, and the paper quotes them in one paragraph.
 
     cd results/llm-test/extension && python3 reply_level.py > reply_level.txt && python3 reply_level_out.py
 """
@@ -34,20 +35,22 @@ for p in (0.5, 0.9):
     for n in NS:
         yb = t["y"][:, :n].mean(1)
         ref_w.append(L.fitted(T.ideal_mean(t, cond, n, p), m, yb)); fix_w.append(p * 36 / (36 + n))
-head = ("\\begin{tabular}{lcccccc}\n\\toprule\n& \\multicolumn{3}{c}{Stated $p=0.5$} & \\multicolumn{3}{c}{Stated $p=0.9$} \\\\\n\\cmidrule(lr){2-4} \\cmidrule(lr){5-7}\n"
+head = ("\\begin{tabular}{lcccccc}\n\\toprule\n& \\multicolumn{3}{c}{$p=0.5$} & \\multicolumn{3}{c}{$p=0.9$} \\\\\n\\cmidrule(lr){2-4} \\cmidrule(lr){5-7}\n"
         "& $n=1$ & $2$ & $4$ & $1$ & $2$ & $4$ \\\\\n\\midrule\n"
         f"Reference & {' & '.join(f2(v) for v in ref_w)} \\\\\nFixed weights & {' & '.join(f2(v) for v in fix_w)} \\\\\n\\midrule\n")
-for name, lab in (("llm_hedge_table.tex", "open"), ("llm_fallback_table.tex", "stated")):
+for name, lab in (("llm_fallback_table.tex", "stated"),):  # the paper has no table for the warning without an alternative
     cells = lambda r: [f2(r[f"w_{lab}_{p}_{n}"]) for p in (0.5, 0.9) for n in NS]
     open(TAB / name, "w").write(head + block(WITH, cells) + "\n\\bottomrule\n\\end{tabular}\n")
 
 # individual replies at a stated 50%
-cells = lambda r: [pc(r["within2_fixed_open_0.5"]), f2(r["slope_open_0.5"]), pc(r["within2_ref_stated_0.5"]), pc(r["closer_stated_0.5"]),
+for r in rows.values():  # the warning without an alternative: quoted in the paper's text, not tabulated
+    print(f"{r['run']:28s} alternative left open: within 2 of fixed weights {pc(r['within2_fixed_open_0.5'])}, slope {f2(r['slope_open_0.5'])}")
+cells = lambda r: [pc(r["within2_ref_stated_0.5"]), pc(r["closer_stated_0.5"]),
                    f2(r['slope_stated_0.5']) + " " + f"$[{float(r['slope_lo_stated_0.5']):.2f}, {float(r['slope_hi_stated_0.5']):.2f}]$".replace("-", "{-}")]
 open(TAB / "llm_replylevel_table.tex", "w").write(
-    "\\begin{tabular}{@{}lccccc@{}}\n\\toprule\n& \\multicolumn{2}{c}{Alternative left open} & \\multicolumn{3}{c}{Alternative stated} \\\\\n\\cmidrule(lr){2-3} \\cmidrule(lr){4-6}\n"
-    "& \\shortstack{within $2$ of\\\\fixed weights (\\%)} & slope & \\shortstack{within $2$ of\\\\reference (\\%)} & \\shortstack{closer to\\\\reference (\\%)} & slope \\\\\n\\midrule\n"
-    "\\multicolumn{6}{@{}l}{\\emph{With reasoning}} \\\\\n" + block(WITH, cells) + "\n\\midrule\n\\multicolumn{6}{@{}l}{\\emph{Without reasoning}} \\\\\n" + block(WITHOUT, cells) + "\n\\bottomrule\n\\end{tabular}\n")
+    "\\begin{tabular}{@{}lccc@{}}\n\\toprule\n"
+    "& \\shortstack{within $2$ of\\\\reference (\\%)} & \\shortstack{closer to\\\\reference (\\%)} & slope \\\\\n\\midrule\n"
+    "\\multicolumn{4}{@{}l}{\\emph{With reasoning}} \\\\\n" + block(WITH, cells) + "\n\\midrule\n\\multicolumn{4}{@{}l}{\\emph{Without reasoning}} \\\\\n" + block(WITHOUT, cells) + "\n\\bottomrule\n\\end{tabular}\n")
 
 # the mixed design's median ESS and shares; matched.csv's rows (the paper's since 23 Nov) keep its values
 old = {(r["run"], r["stated"]): r for r in csv.DictReader(open(P / "stated-matched/matched.csv"))}
